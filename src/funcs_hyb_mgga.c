@@ -53,6 +53,7 @@ extern xc_func_info_type xc_func_info_hyb_mgga_x_js18;
 extern xc_func_info_type xc_func_info_hyb_mgga_x_pjs18;
 extern xc_func_info_type xc_func_info_hyb_mgga_xc_lc_tmlyp;
 extern xc_func_info_type xc_func_info_hyb_mgga_x_pi_m06_2x_dl;
+extern xc_func_info_type xc_func_info_hyb_mgga_x_pi_m06_2x;
 
 const xc_func_info_type *xc_hyb_mgga_known_funct[] = {
   &xc_func_info_hyb_mgga_x_dldf,
@@ -108,5 +109,6 @@ const xc_func_info_type *xc_hyb_mgga_known_funct[] = {
   &xc_func_info_hyb_mgga_x_pjs18,
   &xc_func_info_hyb_mgga_xc_lc_tmlyp,
   &xc_func_info_hyb_mgga_x_pi_m06_2x_dl,
+  &xc_func_info_hyb_mgga_x_pi_m06_2x,
   NULL
 };

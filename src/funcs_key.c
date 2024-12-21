@@ -683,6 +683,7 @@ xc_functional_key_t xc_functional_keys[] = {
   {"mgga_x_rmsb86bl", 766},
   {"hyb_mgga_x_pi_m06_2x_dl", 767},
   {"mgga_c_pi_m06_2x_dl", 768},
+  {"hyb_mgga_x_pi_m06_2x", 769},
   {"lda_k_gds08_worker", 100001},
 {"", -1}
 };

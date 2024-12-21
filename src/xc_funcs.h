@@ -680,3 +680,4 @@
 #define  XC_MGGA_X_RMSB86BL                766 /* regularized MS-B86bl */
 #define  XC_HYB_MGGA_X_PI_M06_2X_DL        767 /* Dispersionless physical-informed Minnesota M06-2X hybrid exchange functional */
 #define  XC_MGGA_C_PI_M06_2X_DL            768 /* Dispersionless physical-informed Minnesota M06-2X correlation functional */
+#define  XC_HYB_MGGA_X_PI_M06_2X           769 /* physical-informed Minnesota M06-2X hybrid exchange functional */
