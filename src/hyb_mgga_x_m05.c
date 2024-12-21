@@ -12,8 +12,8 @@
 #define XC_HYB_MGGA_X_M05          438 /* Minnesota M05    hybrid exchange functional */
 #define XC_HYB_MGGA_X_M05_2X       439 /* Minnesota M05-2X hybrid exchange functional */
 #define XC_HYB_MGGA_X_M06_2X       450 /* Minnesota M06-2X hybrid exchange functional */
-#define XC_HYB_MGGA_X_PI_M06_2X_DL 767 /* Dispersionless physical-informed Minnesota M06-2X hybrid exchange functional */
-#define XC_HYB_MGGA_X_PI_M06_2X    769 /* physical-informed Minnesota M06-2X hybrid exchange functional */
+#define XC_HYB_MGGA_X_PI_M06_2X_DL 767 /* Dispersionless physically-informed Minnesota M06-2X hybrid exchange functional */
+#define XC_HYB_MGGA_X_PI_M06_2X    769 /* Physically-informed Minnesota M06-2X hybrid exchange functional */
 
 typedef struct{
   const double a[12];
@@ -156,7 +156,7 @@ extern "C"
 const xc_func_info_type xc_func_info_hyb_mgga_x_pi_m06_2x_dl = {
   XC_HYB_MGGA_X_PI_M06_2X_DL,
   XC_EXCHANGE,
-  "Dispersionless physical-informed Minnesota M06-2X hybrid exchange functional",
+  "Dispersionless physically-informed Minnesota M06-2X hybrid exchange functional",
   XC_FAMILY_HYB_MGGA,
   {&xc_ref_Losev2024_10921, NULL, NULL, NULL, NULL},
   XC_FLAGS_3D | XC_FLAGS_NEEDS_TAU | MAPLE2C_FLAGS,
@@ -172,7 +172,7 @@ extern "C"
 const xc_func_info_type xc_func_info_hyb_mgga_x_pi_m06_2x = {
   XC_HYB_MGGA_X_PI_M06_2X,
   XC_EXCHANGE,
-  "physical-informed Minnesota M06-2X hybrid exchange functional",
+  "Physically-informed Minnesota M06-2X hybrid exchange functional",
   XC_FAMILY_HYB_MGGA,
   {&xc_ref_Losev2024_10921, NULL, NULL, NULL, NULL},
   XC_FLAGS_3D | XC_FLAGS_NEEDS_TAU | MAPLE2C_FLAGS,

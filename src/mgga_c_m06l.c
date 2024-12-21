@@ -17,8 +17,8 @@
 #define XC_MGGA_C_REVM06_L      294 /* Revised Minnesota M06-L correlation functional  */
 #define XC_MGGA_C_REVM06        306 /* Revised Minnesota M06 correlation functional    */
 #define XC_MGGA_C_M06_SX        311 /* Minnesota M06-SX correlation functional         */
-#define XC_MGGA_C_PI_M06_2X_DL  768 /* Dispersionless physical-informed Minnesota M06-2X correlation functional */
-#define XC_MGGA_C_PI_M06_2X     770 /* physical-informed Minnesota M06-2X correlation functional */
+#define XC_MGGA_C_PI_M06_2X_DL  768 /* Dispersionless physically-informed Minnesota M06-2X correlation functional */
+#define XC_MGGA_C_PI_M06_2X     770 /* Physically-informed Minnesota M06-2X correlation functional */
 
 typedef struct{
   double gamma_ss, gamma_ab, alpha_ss, alpha_ab;
@@ -252,7 +252,7 @@ extern "C"
 const xc_func_info_type xc_func_info_mgga_c_pi_m06_2x_dl = {
   XC_MGGA_C_PI_M06_2X_DL,
   XC_CORRELATION,
-  "Dispersionless physical-informed Minnesota M06-2X correlation functional",
+  "Dispersionless physically-informed Minnesota M06-2X correlation functional",
   XC_FAMILY_MGGA,
   {&xc_ref_Losev2024_10921, NULL, NULL, NULL, NULL},
   XC_FLAGS_3D | XC_FLAGS_NEEDS_TAU | MAPLE2C_FLAGS,
@@ -268,7 +268,7 @@ extern "C"
 const xc_func_info_type xc_func_info_mgga_c_pi_m06_2x = {
   XC_MGGA_C_PI_M06_2X,
   XC_CORRELATION,
-  "physical-informed Minnesota M06-2X correlation functional",
+  "Physically-informed Minnesota M06-2X correlation functional",
   XC_FAMILY_MGGA,
   {&xc_ref_Losev2024_10921, NULL, NULL, NULL, NULL},
   XC_FLAGS_3D | XC_FLAGS_NEEDS_TAU | MAPLE2C_FLAGS,
