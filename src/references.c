@@ -1624,9 +1624,9 @@ func_reference_type xc_ref_Loos2017_114108 = {
 };
 
 func_reference_type xc_ref_Losev2024_10921 = {
-  "T. V. Losev, I. D. Ivanov, I. S. Gerasimov, N. V. Krivoshchapov, M. G. Medvedev, J. Phys. Chem. A 128, 10921-10928 (2024)",
+  "T. V. Losev, I. D. Ivanov, I. S. Gerasimov, N. V. Krivoshchapov, and M. G. Medvedev.,  The Journal of Physical Chemistry A 128, 10921-10928 (2024)",
   "10.1021/acs.jpca.4c05085",
-  "@Article{Losev2024,\n  author={Losev, Timofey V., Ivanov, Ilya D., Gerasimov, Igor S., Krivoshchapov, Nikolai V., and Medvedev, Michael G.},\n  title={Informing Empirically Fitted Density Functionals about the Physics of Interelectronic Interactions},\n  journal={The Journal of Physical Chemistry A},\n  year={2024},\n  month={Dec},\n  day={19},\n  publisher={American Chemical Society},\n  volume={128},\n  number={50},\n  pages={10921-10928},\n  issn={1089-5639},\n  doi={10.1021/acs.jpca.4c05085},\n  url={https://doi.org/10.1021/acs.jpca.4c05085}\n}",
+  "@Article{Losev2024_10921,\n  author = {Losev, Timofey V. and Ivanov, Ilya D. and Gerasimov, Igor S. and Krivoshchapov, Nikolai V. and Medvedev, Michael G.},\n  title = {Informing Empirically Fitted Density Functionals about the Physics of Interelectronic Interactions},\n  journal = {The Journal of Physical Chemistry A},\n  year = {2024},\n  month = {Dec},\n  day = {19},\n  publisher = {American Chemical Society},\n  volume = {128},\n  number = {50},\n  pages = {10921-10928},\n  issn = {1089-5639},\n  doi = {10.1021/acs.jpca.4c05085},\n  url = {https://doi.org/10.1021/acs.jpca.4c05085}\n}\n",
   "Losev2024_10921"
 };
 
