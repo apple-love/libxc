@@ -2047,3 +2047,6 @@
  ! physical-informed Minnesota M06-2X hybrid exchange functional
  integer(c_int), parameter, public :: XC_HYB_MGGA_X_PI_M06_2X  =    769
 
+ ! physical-informed Minnesota M06-2X correlation functional
+ integer(c_int), parameter, public :: XC_MGGA_C_PI_M06_2X  =    770
+
