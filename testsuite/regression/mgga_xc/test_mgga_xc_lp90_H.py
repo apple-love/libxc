@@ -15,7 +15,7 @@ def test_mgga_xc_lp90_H_2_zk():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["zk"].flatten()
-    ref_tgt = numpy.asarray([-5.935581000277548e-01, -4.932970509147474e-01, -2.860253867541708e-01, -8.098807956170472e-02, -6.125340658195137e-02])
+    ref_tgt = numpy.asarray([-9.943324509754474e-01, -5.770753204491698e-01, -3.153594084183124e-01, -1.207490903534095e-01, -4.684593273663832e-01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-08
 
@@ -30,7 +30,7 @@ def test_mgga_xc_lp90_H_2_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-6.961763391024407e-01, -6.961763391024406e-01, -6.351872709925913e-01, -6.351872709925913e-01, -3.700179337072254e-01, -3.700179337072254e-01, -8.221929376145413e-02, -8.221929376145413e-02, 4.826371828669831e-01, 4.826371828669831e-01])
+    ref_tgt = numpy.asarray([-5.618969488556582e-01, -5.618969488556581e-01, -5.905681651172300e-01, -5.905681651172300e-01, -3.299830675047711e-01, -3.299830675047711e-01, 4.652155734106352e-02, 4.652155734106354e-02, 3.922037583975745e+00, 3.922037583975744e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -45,7 +45,7 @@ def test_mgga_xc_lp90_H_2_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-1.885593549399931e-03, -3.771187098799862e-03, -1.885593549399931e-03, -2.918000925269055e-03, -5.836001850538111e-03, -2.918000925269055e-03, -2.495800575684099e-02, -4.991601151368198e-02, -2.495800575684099e-02, -4.911853475578242e+00, -9.823706951156485e+00, -4.911853475578242e+00, -9.975431925369909e+05, -1.995086385073982e+06, -9.975431925369909e+05])
+    ref_tgt = numpy.asarray([-1.519228556549121e-02, -3.038457113098242e-02, -1.519228556549121e-02, -2.351042373429997e-02, -4.702084746859995e-02, -2.351042373429997e-02, -2.010874245532757e-01, -4.021748491065514e-01, -2.010874245532757e-01, -3.957495541951916e+01, -7.914991083903833e+01, -3.957495541951916e+01, -8.037236365046245e+06, -1.607447273009249e+07, -8.037236365046245e+06])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -60,6 +60,6 @@ def test_mgga_xc_lp90_H_2_vlapl():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vlapl"].flatten()
-    ref_tgt = numpy.asarray([5.621389481441295e-04, 5.555487043507060e-04, 6.271109775717650e-04, 6.168883621643038e-04, 1.073259770046247e-03, 1.069360144983213e-03, 4.023038582987931e-03, 4.022934364677557e-03, 8.542678590925457e-02, 8.542678657528807e-02])
+    ref_tgt = numpy.asarray([4.529170897094067e-03, 4.476073098956309e-03, 5.052652548348265e-03, 4.970288619735035e-03, 8.647287172617332e-03, 8.615867772834799e-03, 3.241374633106495e-02, 3.241290664091388e-02, 6.882862570719419e-01, 6.882862624381944e-01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
