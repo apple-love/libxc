@@ -296,11 +296,6 @@ module xc_f03_lib_m
       type(c_ptr), value :: p
     end subroutine xc_func_free
 
-    subroutine libxc_free(p) bind(c)
-      import
-      type(c_ptr), value :: p
-    end subroutine libxc_free
-
     type(c_ptr) function xc_func_get_info(p) bind(c)
       import
       type(c_ptr), value :: p
