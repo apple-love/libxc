@@ -1018,7 +1018,7 @@ end interface
 
     cstr = xc_functional_get_name(number)
     call c_to_f_string_ptr(cstr, name)
-    call xc_func_free(cstr)
+    call libxc_free(cstr)
 
   end function xc_f03_functional_get_name
 
