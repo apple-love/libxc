@@ -2050,3 +2050,12 @@
  ! Physically-informed Minnesota M06-2X correlation functional
  integer(c_int), parameter, public :: XC_MGGA_C_PI_M06_2X  =    770
 
+ ! YYMZ (for double gate screened 2D systems)
+ integer(c_int), parameter, public :: XC_LDA_X_2D_DOUBLEGATESCREENED_YYMZ  =    771
+
+ ! YYMZ (for double gate screened 2D systems)
+ integer(c_int), parameter, public :: XC_LDA_C_2D_DOUBLEGATESCREENED_YYMZ  =    772
+
+ ! YYMZ (for 2D systems)
+ integer(c_int), parameter, public :: XC_LDA_C_2D_YYMZ  =    773
+
