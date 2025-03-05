@@ -310,8 +310,8 @@ set(raw_sources_list
   lda_c_1d_csc.c
   lda_c_1d_loos.c
   lda_c_2d_amgb.c
-  lda_c_2d_yymz.c
-  lda_c_2d_doublegatescreened_yymz.c
+  lda_c_2d_yycmz.c
+  lda_c_2d_dgs.c
   lda_c_2d_prm.c
   lda_c_chachiyo.c
   lda_c_chachiyo_mod.c
@@ -341,7 +341,7 @@ set(raw_sources_list
   lda_x_1d_soft.c
   lda_x_1d_exponential.c
   lda_x_2d.c
-  lda_x_2d_doublegatescreened_yymz.c
+  lda_x_2d_dgs.c
   lda_x_erf.c
   lda_x_rel.c
   lda_xc_1d_ehwlrg.c

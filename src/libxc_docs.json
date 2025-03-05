@@ -87,50 +87,6 @@
     "f_gga": " NULL",
     "f_mgga": " NULL"
   },
-  "lda_c_2d_doublegatescreened_yymz": {
-    "number": 768,
-    "file": "lda_c_2d_doublegatescreened_yymz.c",
-    "codename": "lda_c_2d_doublegatescreened_yymz",
-    "kind": "XC_CORRELATION",
-    "description": "YYMZ (for double gate screened 2D systems)",
-    "family": "XC_FAMILY_LDA",
-    "references": [
-      "Yang2024_xxxx, NULL, NULL, NULL, NULL"
-    ],
-    "dimensionality": 2,
-    "other_flags": [],
-    "min_dens": 1e-09,
-    "ext_params": [
-      "N_PAR, names, desc, doubleGateScreened_values, doubleGateScreened_set_ext_params"
-    ],
-    "f_init": "lda_c_2d_doubleGateScreened_init",
-    "f_end": " NULL",
-    "f_lda": "&work_lda",
-    "f_gga": " NULL",
-    "f_mgga": " NULL"
-  },
-  "lda_x_2d_doublegatescreened_yymz": {
-    "number": 767,
-    "file": "lda_x_2d_doublegatescreened_yymz.c",
-    "codename": "lda_x_2d_doublegatescreened_yymz",
-    "kind": "XC_EXCHANGE",
-    "description": "YYMZ (for double gate screened 2D systems)",
-    "family": "XC_FAMILY_LDA",
-    "references": [
-      "Yang2024_xxxx, NULL, NULL, NULL, NULL"
-    ],
-    "dimensionality": 2,
-    "other_flags": [],
-    "min_dens": 1e-09,
-    "ext_params": [
-      "N_PAR, names, desc, doubleGateScreened_values, doubleGateScreened_set_ext_params"
-    ],
-    "f_init": "lda_x_2d_doubleGateScreened_init",
-    "f_end": " NULL",
-    "f_lda": "&work_lda",
-    "f_gga": " NULL",
-    "f_mgga": " NULL"
-  },
   "lda_c_hl": {
     "number": 4,
     "file": "lda_c_hl.c",
@@ -364,6 +320,28 @@
     "dimensionality": 3,
     "other_flags": [],
     "min_dens": 1e-15,
+    "ext_params": [
+      "0, NULL, NULL, NULL, NULL"
+    ],
+    "f_init": "NULL",
+    "f_end": " NULL",
+    "f_lda": "&work_lda",
+    "f_gga": " NULL",
+    "f_mgga": " NULL"
+  },
+  "lda_c_2d_yycmz": {
+    "number": 773,
+    "file": "lda_c_2d_yycmz.c",
+    "codename": "lda_c_2d_yycmz",
+    "kind": "XC_CORRELATION",
+    "description": "YYCMZ (for 2D systems)",
+    "family": "XC_FAMILY_LDA",
+    "references": [
+      "Yang2025_045136, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 2,
+    "other_flags": [],
+    "min_dens": 1e-09,
     "ext_params": [
       "0, NULL, NULL, NULL, NULL"
     ],
@@ -650,28 +628,6 @@
     "dimensionality": 1,
     "other_flags": [],
     "min_dens": 5e-28,
-    "ext_params": [
-      "0, NULL, NULL, NULL, NULL"
-    ],
-    "f_init": "NULL",
-    "f_end": " NULL",
-    "f_lda": "&work_lda",
-    "f_gga": " NULL",
-    "f_mgga": " NULL"
-  },
-  "lda_c_2d_yymz": {
-    "number": 769,
-    "file": "lda_c_2d_yymz.c",
-    "codename": "lda_c_2d_yymz",
-    "kind": "XC_CORRELATION",
-    "description": "YYMZ (for 2D systems)",
-    "family": "XC_FAMILY_LDA",
-    "references": [
-      "Yang2024_xxxx, NULL, NULL, NULL, NULL"
-    ],
-    "dimensionality": 2,
-    "other_flags": [],
-    "min_dens": 1e-09,
     "ext_params": [
       "0, NULL, NULL, NULL, NULL"
     ],
@@ -1099,6 +1055,28 @@
     "f_gga": " NULL",
     "f_mgga": " NULL"
   },
+  "lda_x_2d_dgs": {
+    "number": 771,
+    "file": "lda_x_2d_dgs.c",
+    "codename": "lda_x_2d_dgs",
+    "kind": "XC_EXCHANGE",
+    "description": "YYMZ (for double gate screened 2D systems)",
+    "family": "XC_FAMILY_LDA",
+    "references": [
+      "Yang2025_045136, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 2,
+    "other_flags": [],
+    "min_dens": 1e-09,
+    "ext_params": [
+      "N_PAR, names, desc, doubleGateScreened_values, doubleGateScreened_set_ext_params"
+    ],
+    "f_init": "lda_x_2d_doubleGateScreened_init",
+    "f_end": " NULL",
+    "f_lda": "&work_lda",
+    "f_gga": " NULL",
+    "f_mgga": " NULL"
+  },
   "lda_xc_tih": {
     "number": 599,
     "file": "lda_xc_tih.c",
@@ -1270,6 +1248,28 @@
       "N_PAR, names, desc, par_karasiev, set_ext_params_cpy"
     ],
     "f_init": "lda_c_chachiyo_mod_init",
+    "f_end": " NULL",
+    "f_lda": "&work_lda",
+    "f_gga": " NULL",
+    "f_mgga": " NULL"
+  },
+  "lda_c_2d_dgs": {
+    "number": 772,
+    "file": "lda_c_2d_dgs.c",
+    "codename": "lda_c_2d_dgs",
+    "kind": "XC_CORRELATION",
+    "description": "YYCMZ (for double gate screened 2D systems)",
+    "family": "XC_FAMILY_LDA",
+    "references": [
+      "Yang2025_045136, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 2,
+    "other_flags": [],
+    "min_dens": 1e-09,
+    "ext_params": [
+      "N_PAR, names, desc, doubleGateScreened_values, doubleGateScreened_set_ext_params"
+    ],
+    "f_init": "lda_c_2d_doubleGateScreened_init",
     "f_end": " NULL",
     "f_lda": "&work_lda",
     "f_gga": " NULL",
@@ -1707,7 +1707,29 @@
     "other_flags": [],
     "min_dens": 1e-15,
     "ext_params": [
-      "0, NULL, NULL, NULL, NULL"
+      "LDA0_N_PAR, lda0_names, lda0_desc, lda0_values, lda0_set_ext_params"
+    ],
+    "f_init": "hyb_lda_xc_lda0_init",
+    "f_end": " NULL",
+    "f_lda": "NULL",
+    "f_gga": " NULL",
+    "f_mgga": " NULL "
+  },
+  "hyb_lda_xc_b93": {
+    "number": 104,
+    "file": "lda_x.c",
+    "codename": "hyb_lda_xc_b93",
+    "kind": "XC_EXCHANGE_CORRELATION",
+    "description": "Becke's original half-and-half functional: 50% HF and 50% LDA xc",
+    "family": "XC_FAMILY_HYB_LDA",
+    "references": [
+      "Becke1993_1372, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 3,
+    "other_flags": [],
+    "min_dens": 1e-15,
+    "ext_params": [
+      "LDA0_N_PAR, lda0_names, lda0_desc, lda_b93_values, lda0_set_ext_params"
     ],
     "f_init": "hyb_lda_xc_lda0_init",
     "f_end": " NULL",
@@ -1721,7 +1743,7 @@
     "codename": "hyb_lda_x_erf",
     "kind": "XC_EXCHANGE",
     "description": "Long-range corrected functional based on short-range LDA exchange (erfc)",
-    "family": "XC_FAMILY_LDA",
+    "family": "XC_FAMILY_HYB_LDA",
     "references": [
       "Gill1996_1005, Toulouse2004_1047, Tawada2004_8425, NULL, NULL"
     ],
@@ -6629,7 +6651,7 @@
     "description": "Type-I band gap functional by Bhattacharjee, Koshi and Lee",
     "family": "XC_FAMILY_GGA",
     "references": [
-      "Bhattacharjee2024, NULL, NULL, NULL, NULL"
+      "Bhattacharjee2024_PCCP_26443, NULL, NULL, NULL, NULL"
     ],
     "dimensionality": 3,
     "other_flags": [],
@@ -6651,7 +6673,7 @@
     "description": "Type-II band gap functional by Bhattacharjee, Koshi and Lee",
     "family": "XC_FAMILY_GGA",
     "references": [
-      "Bhattacharjee2024, NULL, NULL, NULL, NULL"
+      "Bhattacharjee2024_PCCP_26443, NULL, NULL, NULL, NULL"
     ],
     "dimensionality": 3,
     "other_flags": [],
@@ -7594,7 +7616,7 @@
     "file": "hyb_gga_xc_b1wc.c",
     "codename": "hyb_gga_xc_bhandh",
     "kind": "XC_EXCHANGE_CORRELATION",
-    "description": "BHandH i.e. BHLYP",
+    "description": "BHandH: 50% LDA exchange and 50% HF exchange with 100% LYP correlation",
     "family": "XC_FAMILY_HYB_GGA",
     "references": [
       "Becke1993_1372, gaussianimplementation, NULL, NULL, NULL"
@@ -7616,7 +7638,7 @@
     "file": "hyb_gga_xc_b1wc.c",
     "codename": "hyb_gga_xc_bhandhlyp",
     "kind": "XC_EXCHANGE_CORRELATION",
-    "description": "BHandHLYP",
+    "description": "BHandHLYP a.k.a. BHLYP: 50% B88 exchange and 50% HF exchange with 100% LYP correlation",
     "family": "XC_FAMILY_HYB_GGA",
     "references": [
       "Becke1993_1372, gaussianimplementation, NULL, NULL, NULL"
@@ -10574,6 +10596,50 @@
     "min_dens": 1e-14,
     "ext_params": [
       "M06L_N_PAR, m06l_names, m06l_desc, m06sx_values, set_ext_params_cpy"
+    ],
+    "f_init": "mgga_c_m06l_init",
+    "f_end": " NULL",
+    "f_lda": "NULL",
+    "f_gga": " NULL",
+    "f_mgga": " &work_mgga"
+  },
+  "mgga_c_pi_m06_2x_dl": {
+    "number": 768,
+    "file": "mgga_c_m06l.c",
+    "codename": "mgga_c_pi_m06_2x_dl",
+    "kind": "XC_CORRELATION",
+    "description": "Dispersionless physically-informed Minnesota M06-2X correlation functional",
+    "family": "XC_FAMILY_MGGA",
+    "references": [
+      "Losev2024_10921, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 3,
+    "other_flags": [],
+    "min_dens": 1e-12,
+    "ext_params": [
+      "M06L_N_PAR, m06l_names, m06l_desc, pi_m06_2x_dl_values, set_ext_params_cpy"
+    ],
+    "f_init": "mgga_c_m06l_init",
+    "f_end": " NULL",
+    "f_lda": "NULL",
+    "f_gga": " NULL",
+    "f_mgga": " &work_mgga"
+  },
+  "mgga_c_pi_m06_2x": {
+    "number": 770,
+    "file": "mgga_c_m06l.c",
+    "codename": "mgga_c_pi_m06_2x",
+    "kind": "XC_CORRELATION",
+    "description": "Physically-informed Minnesota M06-2X correlation functional",
+    "family": "XC_FAMILY_MGGA",
+    "references": [
+      "Losev2024_10921, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 3,
+    "other_flags": [],
+    "min_dens": 1e-12,
+    "ext_params": [
+      "M06L_N_PAR, m06l_names, m06l_desc, pi_m06_2x_values, set_ext_params_cpy"
     ],
     "f_init": "mgga_c_m06l_init",
     "f_end": " NULL",
@@ -13688,18 +13754,18 @@
     "file": "mgga_xc_lp90.c",
     "codename": "mgga_xc_lp90",
     "kind": "XC_EXCHANGE_CORRELATION",
-    "description": "Lee & Parr, Eq. (56)",
+    "description": "Lee & Parr, Eq. (60)",
     "family": "XC_FAMILY_MGGA",
     "references": [
-      "Lee1990_193, NULL, NULL, NULL, NULL"
+      "Lee1990_193, Zhao1993_918, NULL, NULL, NULL"
     ],
     "dimensionality": 3,
     "other_flags": [],
     "min_dens": 1e-15,
     "ext_params": [
-      "0, NULL, NULL, NULL, NULL"
+      "N_PAR, names, desc, lp90_values, set_ext_params_cpy"
     ],
-    "f_init": "NULL",
+    "f_init": "mgga_xc_lp90_init",
     "f_end": " NULL",
     "f_lda": "NULL",
     "f_gga": " NULL",
@@ -13940,6 +14006,50 @@
     "min_dens": 1e-15,
     "ext_params": [
       "N_PAR, names, desc, par_m06_2x, set_ext_params_cpy_exx"
+    ],
+    "f_init": "mgga_x_m05_init",
+    "f_end": " NULL",
+    "f_lda": "NULL",
+    "f_gga": " NULL",
+    "f_mgga": " &work_mgga"
+  },
+  "hyb_mgga_x_pi_m06_2x_dl": {
+    "number": 767,
+    "file": "hyb_mgga_x_m05.c",
+    "codename": "hyb_mgga_x_pi_m06_2x_dl",
+    "kind": "XC_EXCHANGE",
+    "description": "Dispersionless physically-informed Minnesota M06-2X hybrid exchange functional",
+    "family": "XC_FAMILY_HYB_MGGA",
+    "references": [
+      "Losev2024_10921, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 3,
+    "other_flags": [],
+    "min_dens": 1e-15,
+    "ext_params": [
+      "N_PAR, names, desc, par_pi_m06_2x_dl, set_ext_params_cpy_exx"
+    ],
+    "f_init": "mgga_x_m05_init",
+    "f_end": " NULL",
+    "f_lda": "NULL",
+    "f_gga": " NULL",
+    "f_mgga": " &work_mgga"
+  },
+  "hyb_mgga_x_pi_m06_2x": {
+    "number": 769,
+    "file": "hyb_mgga_x_m05.c",
+    "codename": "hyb_mgga_x_pi_m06_2x",
+    "kind": "XC_EXCHANGE",
+    "description": "Physically-informed Minnesota M06-2X hybrid exchange functional",
+    "family": "XC_FAMILY_HYB_MGGA",
+    "references": [
+      "Losev2024_10921, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 3,
+    "other_flags": [],
+    "min_dens": 1e-15,
+    "ext_params": [
+      "N_PAR, names, desc, par_pi_m06_2x, set_ext_params_cpy_exx"
     ],
     "f_init": "mgga_x_m05_init",
     "f_end": " NULL",
@@ -14320,6 +14430,28 @@
     "f_lda": " NULL",
     "f_gga": " NULL",
     "f_mgga": " NULL "
+  },
+  "hyb_mgga_x_wr2scan": {
+    "number": 662,
+    "file": "hyb_mgga_x_wr2scan.c",
+    "codename": "hyb_mgga_x_wr2scan",
+    "kind": "XC_EXCHANGE",
+    "description": "Range-separated re-regularized SCAN exchange by Wittmann et al",
+    "family": "XC_FAMILY_HYB_MGGA",
+    "references": [
+      "Wittmann2023_224103, NULL, NULL, NULL, NULL"
+    ],
+    "dimensionality": 3,
+    "other_flags": [],
+    "min_dens": 1e-11,
+    "ext_params": [
+      "N_PAR, names, desc, par_wr2scan, set_ext_params_cpy_cam"
+    ],
+    "f_init": "hyb_mgga_x_wr2scan_init",
+    "f_end": " NULL",
+    "f_lda": "NULL",
+    "f_gga": " NULL",
+    "f_mgga": " &work_mgga"
   },
   "hyb_mgga_xc_gas22": {
     "number": 658,

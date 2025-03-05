@@ -7,7 +7,7 @@
   file, You can obtain one at http://mozilla.org/MPL/2.0/.
 
   Maple version     : License expires in 5 days
-  Maple source      : ./maple/lda_exc/lda_c_2d_yymz.mpl
+  Maple source      : ./maple/lda_exc/lda_c_2d_yycmz.mpl
   Type of functional: lda_exc
 */
 

@@ -14,24 +14,25 @@
  , as parametrized by Yang et al.
 ************************************************************************/
 
-#define XC_LDA_X_2D_DOUBLEGATESCREENED_YYMZ  767   /* Yang et al             */
+#define XC_LDA_C_2D_DGS  772   /* Yang et al             */
 
 typedef struct{
   double dgate; /* knot sequence */
-} lda_x_2d_doubleGateScreened_params;
+} lda_c_2d_doubleGateScreened_params;
 
 #define N_PAR 1
 static const char  *names[N_PAR] = { "dgate" };
-static const char  *desc[N_PAR]  = { "distance between 2D HEG and each of the gate" };
+static const char  *desc[N_PAR]  = { "distance between 2D HEG and each of the gates" };
 static const double doubleGateScreened_values[N_PAR] = { 0 };
 
 static void
 doubleGateScreened_set_ext_params(xc_func_type *p, const double *ext_params)
 {
   assert(p != NULL);
-  lda_x_2d_doubleGateScreened_params * params = (lda_x_2d_doubleGateScreened_params *) p->params;
+  lda_c_2d_doubleGateScreened_params * params = (lda_c_2d_doubleGateScreened_params *) p->params;
 
-  const double *ep = (ext_params != NULL) ? ext_params: p->info->ext_params.values;
+  assert(ext_params != NULL);
+  const double *ep = ext_params;
 
   /* External parameters */
   params->dgate = *ep;
@@ -39,26 +40,27 @@ doubleGateScreened_set_ext_params(xc_func_type *p, const double *ext_params)
 }
 
 static void
-lda_x_2d_doubleGateScreened_init(xc_func_type *p)
+lda_c_2d_doubleGateScreened_init(xc_func_type *p)
 {
   assert(p!=NULL && p->params == NULL);
-  p->params = libxc_malloc(sizeof(lda_x_2d_doubleGateScreened_params));
+  p->params = libxc_malloc(sizeof(lda_c_2d_doubleGateScreened_params));
 }
-#include "maple2c/lda_exc/lda_x_2d_doubleGateScreened_yymz.c"
+
+#include "maple2c/lda_exc/lda_c_2d_dgs.c"
 #include "work_lda.c"
 
 #ifdef __cplusplus
 extern "C"
 #endif
-const xc_func_info_type xc_func_info_lda_x_2d_doublegatescreened_yymz = {
-  XC_LDA_X_2D_DOUBLEGATESCREENED_YYMZ,
-  XC_EXCHANGE,
-  "YYMZ (for double gate screened 2D systems)",
+const xc_func_info_type xc_func_info_lda_c_2d_dgs = {
+  XC_LDA_C_2D_DGS,
+  XC_CORRELATION,
+  "YYCMZ (for double gate screened 2D systems)",
   XC_FAMILY_LDA,
   {&xc_ref_Yang2025_045136, NULL, NULL, NULL, NULL},
   XC_FLAGS_2D | MAPLE2C_FLAGS,
   1e-9,
   {N_PAR, names, desc, doubleGateScreened_values, doubleGateScreened_set_ext_params},
-  lda_x_2d_doubleGateScreened_init, NULL,
+  lda_c_2d_doubleGateScreened_init, NULL,
   &work_lda, NULL, NULL
 };
