@@ -45,6 +45,6 @@ def test_gga_k_lc94_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([5.889475781516407e-02, 6.810181973588825e-02, 2.662354580208718e-01, 4.786292878760952e+00, -7.404704532611775e+01])
+    ref_tgt = numpy.asarray([5.889475781516407e-02, 6.810181973588825e-02, 2.662354580208718e-01, 4.786292878760951e+00, -7.404704532611777e+01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

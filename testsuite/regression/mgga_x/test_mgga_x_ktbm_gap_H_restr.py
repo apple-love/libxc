@@ -60,6 +60,6 @@ def test_mgga_x_ktbm_gap_H_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([2.761298729119828e-03, 9.210971646049987e-02, 2.651894688911121e-01, 2.367415269856082e-02, 3.499239891362915e-04])
+    ref_tgt = numpy.asarray([2.761298729119828e-03, 9.210971646049987e-02, 2.651894688911121e-01, 2.367415269856082e-02, 3.499239891362927e-04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

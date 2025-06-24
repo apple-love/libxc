@@ -30,7 +30,7 @@ def test_gga_c_ft97_H_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-6.940057185021878e-02, -3.286660754812312e-02, -1.229517069282866e-01, 0.000000000000000e+00, 0.000000000000000e+00])
+    ref_tgt = numpy.asarray([-6.940057185021878e-02, -3.286660754812312e-02, -1.229517069282867e-01, 0.000000000000000e+00, 0.000000000000000e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

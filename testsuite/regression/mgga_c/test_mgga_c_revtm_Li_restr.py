@@ -45,7 +45,7 @@ def test_mgga_c_revtm_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([1.214156037955465e-04, 2.755650398563739e-04, 3.626432108468167e-03, 3.002354777746817e+01, 3.722178468606641e+01, 4.417625506970987e-04, 5.779235453555504e-06])
+    ref_tgt = numpy.asarray([1.214156037955465e-04, 2.755650398563739e-04, 3.626432108468165e-03, 3.002354777746817e+01, 3.722178468606641e+01, 4.417625507063126e-04, 5.779224114053824e-06])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

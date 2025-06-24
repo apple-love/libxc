@@ -60,6 +60,6 @@ def test_mgga_x_modtpss_H_2_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([1.030813775372191e+01, 0.000000000000000e+00, 1.424566201978404e-01, 0.000000000000000e+00, 4.301471851725745e-02, 0.000000000000000e+00, 3.135924904646140e-04, 0.000000000000000e+00, 3.879179055207894e-11, 0.000000000000000e+00])
+    ref_tgt = numpy.asarray([1.030813775372191e+01, 0.000000000000000e+00, 1.424566201978404e-01, 0.000000000000000e+00, 4.301471851725745e-02, 0.000000000000000e+00, 3.135924904646140e-04, 0.000000000000000e+00, 3.879179055207893e-11, 0.000000000000000e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

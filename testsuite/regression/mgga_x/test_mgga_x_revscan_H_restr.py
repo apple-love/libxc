@@ -45,7 +45,7 @@ def test_mgga_x_revscan_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-1.650640192157776e-02, -2.070081714151538e-02, -1.489354397528877e-01, -2.484503079462032e+01, -2.331356354094275e+06])
+    ref_tgt = numpy.asarray([-1.650640192157776e-02, -2.070081714151538e-02, -1.489354397528879e-01, -2.484503079462032e+01, -2.331356354094275e+06])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

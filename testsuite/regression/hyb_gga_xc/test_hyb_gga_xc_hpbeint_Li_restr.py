@@ -30,7 +30,7 @@ def test_hyb_gga_xc_hpbeint_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.008347686674681e+00, -1.391746271194218e+00, -3.197002984514173e-01, -1.786352372610574e-01, -6.883775228778408e-02, -2.279916685164205e-02, -4.060170471731917e-04])
+    ref_tgt = numpy.asarray([-2.008347686674681e+00, -1.391746271194218e+00, -3.197002984514173e-01, -1.786352372610574e-01, -6.883775228778408e-02, -2.279916685164205e-02, -4.060170471731919e-04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -45,6 +45,6 @@ def test_hyb_gga_xc_hpbeint_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-2.249195748613367e-05, -1.338099379813715e-04, -3.144508067437942e-02, 1.228239119690423e+00, -2.046423907327315e+01, -1.135695096542302e-01, -5.905845997721385e-01])
+    ref_tgt = numpy.asarray([-2.249195748613367e-05, -1.338099379813715e-04, -3.144508067437941e-02, 1.228239119690423e+00, -2.046423907327316e+01, -1.135695096542228e-01, -5.905845999909494e-01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

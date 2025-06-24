@@ -30,7 +30,7 @@ def test_mgga_x_ktbm_12_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.611099039406692e+00, -1.752639765249390e+00, -3.880686097049213e-01, -1.883869767173385e-01, -6.734180280915611e-02, -1.497676362577693e-02, -2.662854742991073e-04])
+    ref_tgt = numpy.asarray([-2.611099039406692e+00, -1.752639765249390e+00, -3.880686097049213e-01, -1.883869767173385e-01, -6.734180280915610e-02, -1.497676362577693e-02, -2.662854742991073e-04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -60,6 +60,6 @@ def test_mgga_x_ktbm_12_Li_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([2.902561155284068e-02, 4.346665358139329e-02, 2.062245187673194e-02, 3.991181441266414e-01, 1.916067537610285e-01, -6.536742947432571e-08, -2.318796951665603e-16])
+    ref_tgt = numpy.asarray([2.902561155284067e-02, 4.346665358139324e-02, 2.062245187673194e-02, 3.991181441266414e-01, 1.916067537610285e-01, -6.536742947432571e-08, -2.318796951665603e-16])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

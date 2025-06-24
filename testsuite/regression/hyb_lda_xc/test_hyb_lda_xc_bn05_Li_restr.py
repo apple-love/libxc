@@ -30,6 +30,6 @@ def test_hyb_lda_xc_bn05_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.011240594668744e+00, -1.317620069183258e+00, -1.939512222691884e-01, -3.681719694037160e-02, -3.332942207510089e-03, -5.168169128334975e-05, -3.704362559863641e-10])
+    ref_tgt = numpy.asarray([-2.011240594668744e+00, -1.317620069183258e+00, -1.939512222691883e-01, -3.681719694037160e-02, -3.332942207510089e-03, -5.168169128334975e-05, -3.704362559863641e-10])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

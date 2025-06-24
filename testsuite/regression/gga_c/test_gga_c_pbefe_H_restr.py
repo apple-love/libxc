@@ -30,7 +30,7 @@ def test_gga_c_pbefe_H_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-6.970984237789922e-02, -7.821186702947319e-02, -6.465492320119670e-02, -6.247484276808360e-03, -7.891288624096746e-09])
+    ref_tgt = numpy.asarray([-6.970984237789922e-02, -7.821186702947319e-02, -6.465492320119670e-02, -6.247484276808346e-03, -7.891288625329286e-09])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -45,6 +45,6 @@ def test_gga_c_pbefe_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([1.355725954769073e-02, 1.337575308720453e-02, 7.882195000536509e-02, 5.694291957691632e-01, 5.129417077557032e-03])
+    ref_tgt = numpy.asarray([1.355725954769073e-02, 1.337575308720453e-02, 7.882195000536510e-02, 5.694291957691661e-01, 5.129417078195682e-03])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

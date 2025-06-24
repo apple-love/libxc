@@ -75,6 +75,6 @@ def test_mgga_x_br89_1_Li_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([4.015104514542568e-05, 2.145261996170079e-02, 2.423542213620814e-02, 6.265054897015342e-02, 1.936158395378516e-01, 1.232434901341225e-02, 1.781307722752699e-02])
+    ref_tgt = numpy.asarray([4.015104514542498e-05, 2.145261996170079e-02, 2.423542213620814e-02, 6.265054897015342e-02, 1.936158395378516e-01, 1.232434901341225e-02, 1.781307722752699e-02])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

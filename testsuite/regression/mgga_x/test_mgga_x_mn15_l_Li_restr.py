@@ -60,6 +60,6 @@ def test_mgga_x_mn15_l_Li_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([-1.518244344039997e-01, 1.354822674540087e-02, 6.880376511399876e-02, -5.093395635478229e-01, 5.238619217154873e-01, 1.350121768947957e-08, 2.476908581868530e-20])
+    ref_tgt = numpy.asarray([-1.518244344039996e-01, 1.354822674540087e-02, 6.880376511399874e-02, -5.093395635478229e-01, 5.238619217154876e-01, 1.350121768947193e-08, 2.476908449570258e-20])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

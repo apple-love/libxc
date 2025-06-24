@@ -45,6 +45,6 @@ def test_gga_k_fr_b88_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([1.244921540584707e-03, 3.216396659154436e-03, 8.194205511649323e-02, 3.409673310105563e+00, 1.897534869263795e+01, 3.232801702149016e+01, 1.059287293253197e+05])
+    ref_tgt = numpy.asarray([1.244921540584707e-03, 3.216396659154437e-03, 8.194205511649323e-02, 3.409673310105563e+00, 1.897534869263795e+01, 3.232801702149015e+01, 1.059287293253197e+05])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

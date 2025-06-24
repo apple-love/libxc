@@ -60,7 +60,7 @@ def test_hyb_mgga_xc_b94_hyb_H_restr_1_vlapl():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vlapl"].flatten()
-    ref_tgt = numpy.asarray([-2.449407140696179e-05, -8.290187954510958e-04, -1.664757261332495e-02, -1.148625740578332e-02, -5.092972188312990e-03])
+    ref_tgt = numpy.asarray([-2.449407140696179e-05, -8.290187954510971e-04, -1.664757261332495e-02, -1.148625740578332e-02, -5.092972188312990e-03])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -75,6 +75,6 @@ def test_hyb_mgga_xc_b94_hyb_H_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([-2.415722766338896e-02, -1.837724554808726e-02, 5.281559262542924e-02, 4.039000499732741e-02, 2.035877240378852e-02])
+    ref_tgt = numpy.asarray([-2.415722766338896e-02, -1.837724554808727e-02, 5.281559262542926e-02, 4.039000499732741e-02, 2.035877240378852e-02])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

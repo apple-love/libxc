@@ -60,6 +60,6 @@ def test_mgga_x_rmsrpbel_H_2_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([1.039855182091136e-12, 0.000000000000000e+00, 2.234005253156911e-11, 0.000000000000000e+00, 7.485446712346917e-11, 0.000000000000000e+00, -3.677363490840734e-16, 0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00])
+    ref_tgt = numpy.asarray([1.039855182091136e-12, 0.000000000000000e+00, 2.234005253156911e-11, 0.000000000000000e+00, 7.485446712346916e-11, 0.000000000000000e+00, -3.677363490840734e-16, 0.000000000000000e+00, 0.000000000000000e+00, 0.000000000000000e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

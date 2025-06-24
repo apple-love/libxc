@@ -30,7 +30,7 @@ def test_mgga_k_csk_loc4_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-4.217310181322004e+00, -1.035287908844436e+00, 1.264723257245033e+00, -1.620423489106014e-02, -7.042287905613626e-02, 5.100396321662340e-01, 2.235537004525884e-01])
+    ref_tgt = numpy.asarray([-4.217310181322001e+00, -1.035287908844436e+00, 1.264723257245032e+00, -1.620423489106016e-02, -7.042287905613626e-02, 5.100396321662340e-01, 2.235537004525884e-01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

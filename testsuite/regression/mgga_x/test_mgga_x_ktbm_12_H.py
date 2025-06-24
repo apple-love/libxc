@@ -60,6 +60,6 @@ def test_mgga_x_ktbm_12_H_2_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([7.376769223903912e-02, 0.000000000000000e+00, 9.088908673973423e-02, 0.000000000000000e+00, 1.562516139708431e-01, 0.000000000000000e+00, 2.973886230432921e-02, 0.000000000000000e+00, 4.311728715018818e-04, 0.000000000000000e+00])
+    ref_tgt = numpy.asarray([7.376769223903913e-02, 0.000000000000000e+00, 9.088908673973423e-02, 0.000000000000000e+00, 1.562516139708429e-01, 0.000000000000000e+00, 2.973886230432921e-02, 0.000000000000000e+00, 4.311728715018793e-04, 0.000000000000000e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

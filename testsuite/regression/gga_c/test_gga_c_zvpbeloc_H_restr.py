@@ -30,7 +30,7 @@ def test_gga_c_zvpbeloc_H_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-6.966556704883167e-02, -9.165607470071245e-02, -7.327082583830993e-02, -4.130673284078001e-04, -6.185272602208451e-13])
+    ref_tgt = numpy.asarray([-6.966556704883167e-02, -9.165607470071245e-02, -7.327082583830993e-02, -4.130673284077885e-04, -6.185272602208451e-13])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

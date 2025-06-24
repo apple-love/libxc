@@ -30,6 +30,6 @@ def test_lda_k_zlp_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([4.667312403940041e+01, 2.266935334835713e+01, 1.326601304949635e+00, 2.467104968640013e-01, 3.882984127840560e-02, 2.069509463126315e-03, 6.541971653837275e-07])
+    ref_tgt = numpy.asarray([4.667312403940041e+01, 2.266935334835713e+01, 1.326601304949635e+00, 2.467104968640013e-01, 3.882984127840560e-02, 2.069509463126315e-03, 6.541971653837274e-07])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

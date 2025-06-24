@@ -30,7 +30,7 @@ def test_gga_k_perdew_H_2_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([3.388870145984856e+00, 5.056115044449710e-17, 2.673192214651205e+00, 8.022820791416932e-16, 8.768229946279942e-01, 1.315130475203399e-16, 9.889426659763403e-03, 7.450690352594751e-18, -7.611696146902004e-02, -7.404784274235774e-18])
+    ref_tgt = numpy.asarray([3.388870145984856e+00, 5.056115044449710e-17, 2.673192214651205e+00, 8.022820791416932e-16, 8.768229946279936e-01, 1.315130475203399e-16, 9.889426659763403e-03, 7.450690352594751e-18, -7.611696146902004e-02, -7.404784274235774e-18])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

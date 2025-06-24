@@ -30,6 +30,6 @@ def test_lda_c_pmgb06_H_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-6.545192574209198e-03, -7.095797801157862e-03, -1.028550286661933e-02, -1.911032219439090e-02, -3.064241430381283e-03])
+    ref_tgt = numpy.asarray([-6.545192574209198e-03, -7.095797801157863e-03, -1.028550286661933e-02, -1.911032219439090e-02, -3.064241430381283e-03])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

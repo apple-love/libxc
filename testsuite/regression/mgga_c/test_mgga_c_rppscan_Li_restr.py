@@ -30,7 +30,7 @@ def test_mgga_c_rppscan_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-3.477466794930378e-02, -3.778629717628042e-02, -4.932938121138619e-02, -2.224579174013525e-02, -2.502119721808457e-02, -2.015824081503804e-03, -1.211759142139324e-05])
+    ref_tgt = numpy.asarray([-3.477466794930378e-02, -3.778629717628042e-02, -4.932938121138619e-02, -2.224579174013525e-02, -2.502119721808457e-02, -2.015824081503804e-03, -1.211759142139325e-05])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

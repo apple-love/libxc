@@ -45,7 +45,7 @@ def test_mgga_x_r2scan_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-1.097896448594708e-04, -4.280906411785792e-04, -1.116496128468823e-01, -4.364344900066470e+00, -1.145026544131371e+02, 1.009554802938906e+01, 2.114158685248580e+04])
+    ref_tgt = numpy.asarray([-1.097896448594707e-04, -4.280906411785792e-04, -1.116496128468823e-01, -4.364344900066470e+00, -1.145026544131371e+02, 1.009554802938906e+01, 2.114158685248580e+04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

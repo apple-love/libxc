@@ -30,7 +30,7 @@ def test_mgga_x_ms2bs_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.522821208992913e+00, -1.733695093034114e+00, -4.092471297776872e-01, -1.801919761622736e-01, -6.905877036588463e-02, -2.465528702463389e-02, -4.392275086776525e-04])
+    ref_tgt = numpy.asarray([-2.522821208992913e+00, -1.733695093034114e+00, -4.092471297776873e-01, -1.801919761622736e-01, -6.905877036588463e-02, -2.465528702463389e-02, -4.392275086776525e-04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -45,7 +45,7 @@ def test_mgga_x_ms2bs_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-5.188400782619269e-05, -2.131911520845439e-04, -2.541618454722580e-02, -3.298851590731992e+00, -3.458722418059126e+01, -1.470169389816579e-01, -7.646569895988325e-01])
+    ref_tgt = numpy.asarray([-5.188400782619269e-05, -2.131911520845439e-04, -2.541618454722581e-02, -3.298851590731991e+00, -3.458722418059126e+01, -1.470169389816578e-01, -7.646569895988324e-01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 
@@ -60,6 +60,6 @@ def test_mgga_x_ms2bs_Li_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([1.063992330885453e-05, 5.194457091158648e-05, 7.431367656488809e-04, 5.037594483159914e-02, 8.726195608527171e-07, 5.483565218554555e-13, 7.043135248215880e-28])
+    ref_tgt = numpy.asarray([1.063992330885453e-05, 5.194457091158648e-05, 7.431367656488809e-04, 5.037594483159912e-02, 8.726195608527171e-07, 5.483565218554511e-13, 7.043135248214662e-28])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

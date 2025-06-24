@@ -60,6 +60,6 @@ def test_hyb_mgga_x_tau_hcth_H_2_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([1.180498390665196e-04, 0.000000000000000e+00, 8.693554013486648e-04, 0.000000000000000e+00, 6.392961180867695e-03, 0.000000000000000e+00, 1.482524082259470e-02, 0.000000000000000e+00, 1.842850755107974e-08, 0.000000000000000e+00])
+    ref_tgt = numpy.asarray([1.180498390665196e-04, 0.000000000000000e+00, 8.693554013486648e-04, 0.000000000000000e+00, 6.392961180867695e-03, 0.000000000000000e+00, 1.482524082259482e-02, 0.000000000000000e+00, 1.842850755107974e-08, 0.000000000000000e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

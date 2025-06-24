@@ -30,7 +30,7 @@ def test_hyb_mgga_x_dldf_H_2_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-5.951920784736579e-02, -5.098971217023758e-18, -1.049687478566560e-01, -7.361385836091334e-17, -1.147461344520116e-01, 1.055502529195978e-18, -1.181458617288130e-02, -2.583022517000187e-17, -1.743401201940537e-02, -1.911296659910406e-18])
+    ref_tgt = numpy.asarray([-5.951920784736579e-02, -5.098971217023758e-18, -1.049687478566560e-01, -7.361385836091334e-17, -1.147461344520116e-01, 1.055502529195978e-18, -1.181458617288130e-02, -2.583022517000187e-17, -1.743401201940536e-02, -1.911296659910406e-18])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

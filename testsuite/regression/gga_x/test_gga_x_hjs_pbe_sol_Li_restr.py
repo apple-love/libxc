@@ -45,6 +45,6 @@ def test_gga_x_hjs_pbe_sol_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-7.378988000272155e-05, -3.030448495827795e-04, -3.595606080454071e-02, -1.699607220057052e+00, -2.753826945424334e+01, -8.330567001465984e-03, -8.788622550200086e-11])
+    ref_tgt = numpy.asarray([-7.378988000272155e-05, -3.030448495827797e-04, -3.595606080454071e-02, -1.699607220057052e+00, -2.753826945424334e+01, -8.330567001466001e-03, -8.788622554023787e-11])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

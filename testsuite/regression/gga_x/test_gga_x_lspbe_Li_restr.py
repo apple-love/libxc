@@ -30,7 +30,7 @@ def test_gga_x_lspbe_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.243906839315747e+00, -1.520256935817404e+00, -4.063137296519633e-01, -1.613276257065378e-01, -6.543145827240064e-02, -4.719583774896232e-03, 6.264108597286830e-10])
+    ref_tgt = numpy.asarray([-2.243906839315747e+00, -1.520256935817404e+00, -4.063137296519634e-01, -1.613276257065378e-01, -6.543145827240064e-02, -4.719583774896232e-03, 6.264108597286830e-10])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

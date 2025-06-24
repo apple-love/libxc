@@ -30,7 +30,7 @@ def test_gga_x_dk87_r1_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.222160109401033e+00, -1.507651679231787e+00, -3.703642316163353e-01, -1.598256960608917e-01, -6.269528129626967e-02, -1.563402762957246e-02, -2.787283540026423e-04])
+    ref_tgt = numpy.asarray([-2.222160109401033e+00, -1.507651679231787e+00, -3.703642316163353e-01, -1.598256960608917e-01, -6.269528129626967e-02, -1.563402762957246e-02, -2.787283540026521e-04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

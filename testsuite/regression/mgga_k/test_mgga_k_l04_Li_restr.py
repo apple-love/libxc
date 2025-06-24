@@ -60,6 +60,6 @@ def test_mgga_k_l04_Li_restr_1_vlapl():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vlapl"].flatten()
-    ref_tgt = numpy.asarray([-2.099304861581519e-03, -5.964368646869132e-03, 2.671384327670347e-04, -8.916557186280941e-03, -1.017922042178256e-03, 6.719457262353504e-15, 4.001187877970305e-35])
+    ref_tgt = numpy.asarray([-2.099304861581519e-03, -5.964368646869132e-03, 2.671384327670346e-04, -8.916557186280941e-03, -1.017922042178256e-03, 6.719457262353504e-15, 4.001187877970305e-35])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

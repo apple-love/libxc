@@ -45,6 +45,6 @@ def test_gga_x_b86_mgc_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-2.364630071665307e-02, -3.080701704258283e-02, -1.929636230062267e-01, -4.746501366927576e+00, -4.000056827271182e+03])
+    ref_tgt = numpy.asarray([-2.364630071665307e-02, -3.080701704258282e-02, -1.929636230062267e-01, -4.746501366927577e+00, -4.000056827271183e+03])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

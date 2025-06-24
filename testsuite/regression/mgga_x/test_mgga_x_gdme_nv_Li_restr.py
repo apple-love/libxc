@@ -30,7 +30,7 @@ def test_mgga_x_gdme_nv_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-1.003632360226465e+01, -3.147510479507358e+00, -8.975049618593504e-01, -3.390637846333627e-01, -1.571632814194668e-01, -1.604626278978221e+02, -1.602225948932466e+07])
+    ref_tgt = numpy.asarray([-1.003632360226464e+01, -3.147510479507358e+00, -8.975049618593504e-01, -3.390637846333627e-01, -1.571632814194668e-01, -1.604626278978221e+02, -1.602225948932466e+07])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

@@ -30,7 +30,7 @@ def test_mgga_c_revm06_H_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-5.470051027170853e-02, -4.780836306273586e-02, -2.532492832326567e-02, -1.478280433468044e-02, 1.148713703756188e-02])
+    ref_tgt = numpy.asarray([-5.470051027170853e-02, -4.780836306273586e-02, -2.532492832326567e-02, -1.478280433468045e-02, 1.148713703756188e-02])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

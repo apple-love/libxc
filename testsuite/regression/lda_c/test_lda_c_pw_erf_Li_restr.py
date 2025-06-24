@@ -30,6 +30,6 @@ def test_lda_c_pw_erf_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-9.713440098535545e-02, -8.542630181428063e-02, -3.907605497239631e-02, -1.440049874026280e-02, -1.757698726336257e-03, -2.311862808018174e-05, -1.296216000029360e-10])
+    ref_tgt = numpy.asarray([-9.713440098535545e-02, -8.542630181428063e-02, -3.907605497239630e-02, -1.440049874026280e-02, -1.757698726336257e-03, -2.311862808017840e-05, -1.296216000029360e-10])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

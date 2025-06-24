@@ -60,6 +60,6 @@ def test_hyb_mgga_x_dldf_Li_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([-4.675745130188112e-02, -2.291045521911119e-02, -1.003457434198016e-02, -6.359169072413671e-01, -7.252131008991440e-02, -6.623707794273768e-09, -1.259058750756319e-20])
+    ref_tgt = numpy.asarray([-4.675745130188112e-02, -2.291045521911119e-02, -1.003457434198016e-02, -6.359169072413671e-01, -7.252131008991444e-02, -6.623707794273768e-09, -1.259058750756319e-20])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

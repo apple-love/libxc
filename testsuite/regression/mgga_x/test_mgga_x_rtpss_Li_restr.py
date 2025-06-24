@@ -30,7 +30,7 @@ def test_mgga_x_rtpss_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.396524907393037e+00, -1.705464055463988e+00, -3.033789684207647e-01, -1.699324450118576e-01, -4.980959267899879e-02, -2.740843017641092e-02, -4.872210904895921e-04])
+    ref_tgt = numpy.asarray([-2.396524907393037e+00, -1.705464055463988e+00, -3.033789684207646e-01, -1.699324450118576e-01, -4.980959267899880e-02, -2.740843017641092e-02, -4.872210904895921e-04])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

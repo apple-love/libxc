@@ -45,7 +45,7 @@ def test_mgga_x_2d_js17_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([5.229539928184560e-05, -5.978315063074500e-04, -2.817787611441213e-01, -2.283254104182936e+01, -4.512726895851183e+02, -1.812769379626760e+04, -1.842032753310668e+13])
+    ref_tgt = numpy.asarray([5.229539928184560e-05, -5.978315063074501e-04, -2.817787611441213e-01, -2.283254104182936e+01, -4.512726895851183e+02, -1.812769379626760e+04, -1.842032753310668e+13])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

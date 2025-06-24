@@ -30,7 +30,7 @@ def test_mgga_k_gea2_H_2_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([3.388871680450201e+00, -1.890447141958958e-15, 2.673306887354114e+00, -1.075868378676951e-16, 8.769385073643793e-01, -4.032842788590949e-17, 1.000370885409721e-02, 2.590086599195396e-16, -7.596335982873273e-02, -1.721597645684904e-16])
+    ref_tgt = numpy.asarray([3.388871680450197e+00, -1.890447141958958e-15, 2.673306887354114e+00, -1.075868378676951e-16, 8.769385073643793e-01, -4.032842788590949e-17, 1.000370885409721e-02, 2.590086599195396e-16, -7.596335982873273e-02, -1.721597645684904e-16])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

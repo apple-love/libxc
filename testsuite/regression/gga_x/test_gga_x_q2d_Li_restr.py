@@ -30,7 +30,7 @@ def test_gga_x_q2d_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.273236391219267e+00, -1.555618556837618e+00, -8.775162006005882e-01, -1.633110775998152e-01, -1.331319127520589e-01, -1.619321543453658e-03, -4.797938403860906e-06])
+    ref_tgt = numpy.asarray([-2.273236391219267e+00, -1.555618556837618e+00, -8.775162006005882e-01, -1.633110775998152e-01, -1.331319127520589e-01, -1.619321543453658e-03, -4.797938403860908e-06])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

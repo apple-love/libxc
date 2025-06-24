@@ -60,6 +60,6 @@ def test_hyb_mgga_x_m05_2x_H_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([-7.867668567148119e+00, -2.945839798117287e-02, 9.593128764694713e-03, -9.085214785359150e-02, -1.616297338886670e-05])
+    ref_tgt = numpy.asarray([-7.867668567148105e+00, -2.945839798117287e-02, 9.593128764694713e-03, -9.085214785359150e-02, -1.616297338886670e-05])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

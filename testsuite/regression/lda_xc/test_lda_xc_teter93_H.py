@@ -30,6 +30,6 @@ def test_lda_xc_teter93_H_2_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-8.651331793364321e-01, -2.638312388691184e-01, -7.781010173845341e-01, -2.508778840288693e-01, -4.633362301509812e-01, -1.938721613999246e-01, -1.318686686489499e-01, -9.079424252206676e-02, -7.463077467591797e-03, -7.254251597688185e-03])
+    ref_tgt = numpy.asarray([-8.651331793364321e-01, -2.638312388691184e-01, -7.781010173845341e-01, -2.508778840288691e-01, -4.633362301509812e-01, -1.938721613999246e-01, -1.318686686489499e-01, -9.079424252206675e-02, -7.463077467591797e-03, -7.254251597688185e-03])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

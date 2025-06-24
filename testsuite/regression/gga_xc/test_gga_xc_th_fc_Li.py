@@ -15,7 +15,7 @@ def test_gga_xc_th_fc_Li_2_zk():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["zk"].flatten()
-    ref_tgt = numpy.asarray([-2.131437108792289e+00, -1.508011558981075e+00, -6.849127017116712e-01, -3.586610597245229e-01, -2.681015234438642e-01, -3.407475746968527e-01, 1.615039880816763e+00])
+    ref_tgt = numpy.asarray([-2.131437108792289e+00, -1.508011558981075e+00, -6.849127017116712e-01, -3.586610597245229e-01, -2.681015234438642e-01, -3.407475746968529e-01, 1.615039880816763e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-08
 

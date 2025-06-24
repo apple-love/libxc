@@ -30,7 +30,7 @@ def test_gga_x_chachiyo_Li_restr_1_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-2.246293059445365e+00, -1.526205075006079e+00, -3.065190949768328e-01, -1.614623256352712e-01, -5.347985397232245e-02, -4.700163214074020e-02, -1.157885557230785e-02])
+    ref_tgt = numpy.asarray([-2.246293059445365e+00, -1.526205075006079e+00, -3.065190949768327e-01, -1.614623256352712e-01, -5.347985397232245e-02, -4.700163214074020e-02, -1.157885557230785e-02])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

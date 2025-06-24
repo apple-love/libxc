@@ -60,6 +60,6 @@ def test_mgga_x_pbe_gx_H_restr_1_vtau():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vtau"].flatten()
-    ref_tgt = numpy.asarray([7.409675903295669e-02, 8.129006699078409e-02, 1.342856045458499e-01, 3.025639473504841e-01, 2.465051349676119e-02])
+    ref_tgt = numpy.asarray([7.409675903295669e-02, 8.129006699078407e-02, 1.342856045458499e-01, 3.025639473504841e-01, 2.465051349676119e-02])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

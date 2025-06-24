@@ -45,6 +45,6 @@ def test_gga_x_bpccac_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-2.122766296138419e-02, -2.989997563688001e-02, -2.117992153946255e-01, -1.523164410539374e+00, 7.008237106157482e+01])
+    ref_tgt = numpy.asarray([-2.122766296138419e-02, -2.989997563688002e-02, -2.117992153946255e-01, -1.523164410539375e+00, 7.008237106157655e+01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

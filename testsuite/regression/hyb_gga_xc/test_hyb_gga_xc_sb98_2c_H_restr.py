@@ -45,6 +45,6 @@ def test_hyb_gga_xc_sb98_2c_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-1.728918050621266e-01, -9.367977525656953e-03, -9.062219508638648e-02, -2.188306675058458e+00, 2.111260096398326e-01])
+    ref_tgt = numpy.asarray([-1.728918050621266e-01, -9.367977525656955e-03, -9.062219508638648e-02, -2.188306675058459e+00, 2.111260096398326e-01])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

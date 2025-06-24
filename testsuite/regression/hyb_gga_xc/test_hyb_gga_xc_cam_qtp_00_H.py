@@ -30,7 +30,7 @@ def test_hyb_gga_xc_cam_qtp_00_H_2_vrho():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vrho"].flatten()
-    ref_tgt = numpy.asarray([-3.315975511083695e-01, -2.429735244886017e-01, -2.857896348887277e-01, -2.515008137827595e-01, -1.472044840998330e-01, -1.975799230184599e-01, -2.163077842644789e-02, -4.725271213629887e-02, -1.765512371643035e-03, -3.354288674121121e-03])
+    ref_tgt = numpy.asarray([-3.315975511083695e-01, -2.429735244886017e-01, -2.857896348887277e-01, -2.515008137827595e-01, -1.472044840998330e-01, -1.975799230184599e-01, -2.163077842644791e-02, -4.725271213629887e-02, -1.765512371643035e-03, -3.354288674121121e-03])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

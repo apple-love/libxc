@@ -45,7 +45,7 @@ def test_mgga_x_rppscan_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-1.813793708537617e-02, -2.285223441737600e-02, -1.647074131944064e-01, -2.684734437488305e+01, -1.923296462379179e+05])
+    ref_tgt = numpy.asarray([-1.813793708537619e-02, -2.285223441737600e-02, -1.647074131944068e-01, -2.684734437488305e+01, -1.923296462379179e+05])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

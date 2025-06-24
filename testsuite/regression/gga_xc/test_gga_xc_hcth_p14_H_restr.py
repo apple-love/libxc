@@ -45,6 +45,6 @@ def test_gga_xc_hcth_p14_H_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([7.168454344457401e-03, -7.925966928769327e-03, -1.046601768624486e-01, -3.686067629328801e+00, -9.772757114984742e+00])
+    ref_tgt = numpy.asarray([7.168454344457401e-03, -7.925966928769325e-03, -1.046601768624486e-01, -3.686067629328801e+00, -9.772757114984742e+00])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05

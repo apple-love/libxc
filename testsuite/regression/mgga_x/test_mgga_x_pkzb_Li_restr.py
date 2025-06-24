@@ -45,7 +45,7 @@ def test_mgga_x_pkzb_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-1.337099315060506e-04, -5.933250775625204e-04, -8.287150860047218e-02, -4.996231786269942e+00, -1.302342263552623e+02, 7.854906258247217e-08, 3.937760999612212e-21])
+    ref_tgt = numpy.asarray([-1.337099315060506e-04, -5.933250775625204e-04, -8.287150860047218e-02, -4.996231786269941e+00, -1.302342263552623e+02, 7.854906258247217e-08, 3.937760999612212e-21])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
 

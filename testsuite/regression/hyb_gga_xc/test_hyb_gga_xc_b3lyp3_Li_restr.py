@@ -45,6 +45,6 @@ def test_hyb_gga_xc_b3lyp3_Li_restr_1_vsigma():
     # Evaluate the data
     out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
     tgt = out["vsigma"].flatten()
-    ref_tgt = numpy.asarray([-9.475930283983287e-05, -3.467346501359438e-04, -1.756345406204214e-02, -3.047024721335160e+00, -4.874911451037543e+01, -4.196562169117841e+02, -7.732963083512631e+07])
+    ref_tgt = numpy.asarray([-9.475930283983287e-05, -3.467346501359438e-04, -1.756345406204213e-02, -3.047024721335160e+00, -4.874911451037543e+01, -4.196562169117842e+02, -7.732963083512631e+07])
     error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
     assert error < 5e-05
