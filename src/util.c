@@ -280,6 +280,79 @@ libxc_free(void *ptr)
 #endif
 }
 
+/* choose memory managemend on gpu or cpu at runtime */
+void libxc_free_flags(void *ptr, int flags){
+  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+#ifdef HAVE_CUDA
+    cudaFree(ptr);
+#else
+    fprintf(stderr, "Error\n");
+    exit(EXIT_FAILURE);
+#endif
+  } else {
+    free(ptr);
+  }
+}
+
+
+void* libxc_malloc_flags(size_t size, int flags){
+  void* mem = NULL;
+  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+#ifdef HAVE_CUDA
+    cudaMallocManaged(&mem, size);
+#else
+    fprintf(stderr, "Error\n");
+    exit(EXIT_FAILURE);
+#endif
+  } else {
+    mem = malloc(size);
+  }
+  return mem;
+}
+
+
+void* libxc_calloc_flags(size_t size1, size_t size2, int flags) {
+  void* mem = NULL;
+  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+#ifdef HAVE_CUDA
+    cudaMallocManaged(&mem, size1*size2);
+    cudaMemset(mem, 0, size1*size2);
+#else
+    fprintf(stderr, "Error\n");
+    exit(EXIT_FAILURE);
+#endif
+  } else {
+    mem = calloc(size1, size2);
+  }
+  return mem;
+}
+
+void libxc_memset_flags(void* mem, int value, size_t size, int flags){
+  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+#ifdef HAVE_CUDA
+    cudaMemset(mem, value, size);
+#else
+    fprintf(stderr, "Error\n");
+    exit(EXIT_FAILURE);
+#endif
+  } else {
+    memset(mem, value, size);
+  }
+}
+
+
+void libxc_memcpy_flags(void *dest, void const *src, const size_t size, int flags){
+  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+#ifdef HAVE_CUDA
+    cudaMemcpy(dest, src, size, cudaMemcpyDefault);
+#else
+    fprintf(stderr, "Error\n");
+    exit(EXIT_FAILURE);
+#endif
+  } else {
+    memcpy(dest, src, size);
+  }
+}
 
 /* these functional handle the internal counters
    used to move along the input and output arrays.

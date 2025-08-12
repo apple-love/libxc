@@ -373,4 +373,16 @@ void libxc_memcpy(void *dest, void const *src, const int_type size){
 
 #endif
 
+/* memory managemend on cpu or gpu depending on flags */
+
+void libxc_free_flags(void *ptr, int flags);
+
+void * libxc_malloc_flags(size_t size, int flags);
+
+void * libxc_calloc_flags(size_t size1, size_t size2, int flags);
+
+void libxc_memset_flags(void* mem, int value, size_t size, int flags);
+
+void libxc_memcpy_flags(void *dest, void const *src, const size_t size, int flags);
+
 #endif
