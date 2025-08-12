@@ -242,9 +242,20 @@ void xc_available_functional_names(char **list)
 
 xc_func_type *xc_func_alloc(void)
 {
+  /*check if cpu or gpu version is compiled */
+#ifdef HAVE_CUDA
+  int flags = XC_FLAGS_ON_DEVICE;
+#else
+  int flags = 0;
+#endif 
+  return xc_func_alloc_flags(flags);
+}
+
+xc_func_type *xc_func_alloc_flags(int flags)
+{
   xc_func_type *func;
 
-  func = (xc_func_type *) libxc_malloc (sizeof (xc_func_type));
+  func = (xc_func_type *) libxc_malloc (sizeof (xc_func_type), flags);
   return func;
 }
 
