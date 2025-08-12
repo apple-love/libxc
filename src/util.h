@@ -284,10 +284,16 @@ GPU_FUNCTION void internal_counters_mgga_prev
  double **zk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA double **, ));
 
 /* Functionals that are defined as deorbitalized */
+void xc_mgga_vars_allocate_all_flags
+  (int family, size_t np, const xc_dimensions *dim,
+   int do_zk, int do_vrho, int do_v2rho2, int do_v3rho3, int do_v4rho4,
+   double **zk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA double **, ), int flags);
 void xc_mgga_vars_allocate_all
   (int family, size_t np, const xc_dimensions *dim,
    int do_zk, int do_vrho, int do_v2rho2, int do_v3rho3, int do_v4rho4,
    double **zk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA double **, ));
+void xc_mgga_vars_free_all_flags
+  (double *zk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA double *, ), int flags);
 void xc_mgga_vars_free_all
   (double *zk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA double *, ));
 void xc_mgga_evaluate_functional

@@ -144,9 +144,9 @@ xc_mix_func(const xc_func_type *func, size_t np,
   xzk MGGA_OUT_PARAMS_NO_EXC(=, x) = NULL;
 
   /* allocate buffers */
-  xc_mgga_vars_allocate_all(func->info->family, np, dim,
+  xc_mgga_vars_allocate_all_flags(func->info->family, np, dim,
                             zk != NULL, vrho != NULL, v2rho2 != NULL, v3rho3 != NULL, v4rho4 != NULL,
-                            &xzk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA &, x));
+                            &xzk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA &, x), func->info->flags);
 
   /* Proceed by computing the mix */
   for(ii=0; ii<func->n_func_aux; ii++){
@@ -312,7 +312,7 @@ xc_mix_func(const xc_func_type *func, size_t np,
   } /* end functional loop */
 
   /* deallocate internal buffers */
-  xc_mgga_vars_free_all(xzk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA, x));
+  xc_mgga_vars_free_all_flags(xzk MGGA_OUT_PARAMS_NO_EXC(XC_COMMA, x), aux->info->flags);
 }
 
 int
