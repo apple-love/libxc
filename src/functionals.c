@@ -416,29 +416,29 @@ void xc_func_end(xc_func_type *func)
 
     for(ii=0; ii<func->n_func_aux; ii++){
       xc_func_end(func->func_aux[ii]);
-      libxc_free(func->func_aux[ii]);
+      libxc_free(func->func_aux[ii], func->info->flags);
     }
-    libxc_free(func->func_aux);
+    libxc_free(func->func_aux, func->info->flags);
   }
 
   /* deallocate coefficients for mixed functionals */
   if(func->mix_coef != NULL)
-    libxc_free(func->mix_coef);
+    libxc_free(func->mix_coef, func->info->flags);
 
   /* deallocate any used parameter */
   if(func->ext_params != NULL)
-    libxc_free(func->ext_params);
+    libxc_free(func->ext_params, func->info->flags);
   if(func->params != NULL)
-    libxc_free(func->params);
+    libxc_free(func->params, func->info->flags);
 
-  libxc_free((void *) func->info);
+  libxc_free((void *) func->info, func->info->flags);
 
   xc_func_nullify(func);
 }
 
 void  xc_func_free(xc_func_type *p)
 {
-  libxc_free(p);
+  libxc_free(p, p->info->flags);
 }
 
 const xc_func_info_type *xc_func_get_info(const xc_func_type *p)

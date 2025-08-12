@@ -87,9 +87,9 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
     WORK_LDA_GPU(ORDER_TXT, SPIN_TXT)<<<nblocks, CUDA_BLOCK_SIZE>>>
       (pcuda, np, rho, outcuda);
 
-    libxc_free(pcuda);
-    libxc_free(outcuda);
-#else
+    libxc_free(pcuda, p->info->flags);
+    libxc_free(outcuda, p->info->flags);
+#else 
     fprintf(stderr, "Error\n");
     exit(EXIT_FAILURE);
 #endif 
