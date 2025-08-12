@@ -283,7 +283,7 @@ void
 xc_deorbitalize_init(xc_func_type *p, int mgga_id, int ked_id)
 {
   assert(p != NULL && p->func_aux == NULL);
-
+  int flags = p->info->flags;
   /* allocate structures needed for */
   p->n_func_aux = 2;
   p->func_aux   = (xc_func_type **) libxc_malloc(2*sizeof(xc_func_type *));
@@ -291,8 +291,8 @@ xc_deorbitalize_init(xc_func_type *p, int mgga_id, int ked_id)
   p->func_aux[0] = (xc_func_type *) libxc_malloc(sizeof(xc_func_type));
   p->func_aux[1] = (xc_func_type *) libxc_malloc(sizeof(xc_func_type));
 
-  xc_func_init (p->func_aux[0], mgga_id, p->nspin);
-  xc_func_init (p->func_aux[1], ked_id,  p->nspin);
+  xc_func_init_flags (p->func_aux[0], mgga_id, p->nspin, flags);
+  xc_func_init_flags (p->func_aux[1], ked_id,  p->nspin, flags);
 }
 
 void

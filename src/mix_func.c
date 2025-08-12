@@ -16,6 +16,7 @@ void
 xc_mix_init(xc_func_type *p, int n_funcs, const int *funcs_id, const double *mix_coef)
 {
   int ii;
+  int flags;
 
   assert(p != NULL);
   assert(p->func_aux == NULL && p->mix_coef == NULL);
@@ -24,11 +25,12 @@ xc_mix_init(xc_func_type *p, int n_funcs, const int *funcs_id, const double *mix
   p->n_func_aux = n_funcs;
   p->mix_coef   = (double *) libxc_malloc(n_funcs*sizeof(double));
   p->func_aux   = (xc_func_type **) libxc_malloc(n_funcs*sizeof(xc_func_type *));
+  flags = p->info->flags & XC_FLAGS_ON_DEVICE;
 
   for(ii=0; ii<n_funcs; ii++){
     p->mix_coef[ii] = mix_coef[ii];
     p->func_aux[ii] = (xc_func_type *) libxc_malloc(sizeof(xc_func_type));
-    xc_func_init (p->func_aux[ii], funcs_id[ii], p->nspin);
+    xc_func_init_flags (p->func_aux[ii], funcs_id[ii], p->nspin, flags);
   }
 
   /* initialize variables */
