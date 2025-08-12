@@ -312,7 +312,7 @@ int xc_func_init_flags(xc_func_type *func, int functional, int nspin, int flags)
   // we have to make a copy because the *_known_funct arrays live in
   // host memory (libxc_malloc instead returns memory than can be read
   // from GPU and CPU).
-  xc_func_info_type * finfo = (xc_func_info_type *) libxc_malloc(sizeof(xc_func_info_type));
+  xc_func_info_type * finfo = (xc_func_info_type *) libxc_malloc(sizeof(xc_func_info_type), flags);
 
   // initialize the dimension structure
   memset(&(func->dim), 0, sizeof(xc_dimensions));
@@ -376,7 +376,7 @@ int xc_func_init_flags(xc_func_type *func, int functional, int nspin, int flags)
 
   /* see if we need to initialize the external parameters */
   if(func->info->ext_params.n > 0) {
-    func->ext_params = (double *) libxc_malloc(func->info->ext_params.n * sizeof(double));
+    func->ext_params = (double *) libxc_malloc(func->info->ext_params.n * sizeof(double), func->info->flags);
     xc_func_set_ext_params(func, func->info->ext_params.values);
 
     /* sanity check external parameter names and descriptions */

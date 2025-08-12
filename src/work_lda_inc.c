@@ -75,8 +75,8 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
   if ((p->info->flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE){
 #ifdef HAVE_CUDA
     //make a copy of 'p' and 'out' since they might be in host-only memory
-    XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc(sizeof(XC(func_type)));
-    xc_lda_out_params *outcuda = (xc_lda_out_params *) libxc_malloc(sizeof(xc_lda_out_params));
+    XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc(sizeof(XC(func_type)), p->info->flags);
+    xc_lda_out_params *outcuda = (xc_lda_out_params *) libxc_malloc(sizeof(xc_lda_out_params), p->info->flags);
 
     cudaMemcpy(pcuda, p, sizeof(XC(func_type)), cudaMemcpyHostToDevice);
     cudaMemcpy(outcuda, out, sizeof(xc_lda_out_params), cudaMemcpyHostToDevice);

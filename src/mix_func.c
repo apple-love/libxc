@@ -23,13 +23,13 @@ xc_mix_init(xc_func_type *p, int n_funcs, const int *funcs_id, const double *mix
 
   /* allocate structures needed for mixed functional */
   p->n_func_aux = n_funcs;
-  p->mix_coef   = (double *) libxc_malloc(n_funcs*sizeof(double));
-  p->func_aux   = (xc_func_type **) libxc_malloc(n_funcs*sizeof(xc_func_type *));
+  p->mix_coef   = (double *) libxc_malloc(n_funcs*sizeof(double), flags);
+  p->func_aux   = (xc_func_type **) libxc_malloc(n_funcs*sizeof(xc_func_type *), flags);
   flags = p->info->flags & XC_FLAGS_ON_DEVICE;
 
   for(ii=0; ii<n_funcs; ii++){
     p->mix_coef[ii] = mix_coef[ii];
-    p->func_aux[ii] = (xc_func_type *) libxc_malloc(sizeof(xc_func_type));
+    p->func_aux[ii] = (xc_func_type *) libxc_malloc(sizeof(xc_func_type), flags);
     xc_func_init_flags (p->func_aux[ii], funcs_id[ii], p->nspin, flags);
   }
 
