@@ -93,13 +93,13 @@ lda_xc_ksdt_init(xc_func_type *p)
 
   switch(p->info->number){
   case XC_LDA_XC_KSDT:
-    libxc_memcpy(params, &par_ksdt, sizeof(lda_xc_ksdt_params));
+    libxc_memcpy(params, &par_ksdt, sizeof(lda_xc_ksdt_params), p->info->flags);
     break;
   case XC_LDA_XC_GDSMFB:
-    libxc_memcpy(params, &par_gdsmfb, sizeof(lda_xc_ksdt_params));
+    libxc_memcpy(params, &par_gdsmfb, sizeof(lda_xc_ksdt_params), p->info->flags);
     break;
   case XC_LDA_XC_CORRKSDT:
-    libxc_memcpy(params, &par_corrksdt, sizeof(lda_xc_ksdt_params));
+    libxc_memcpy(params, &par_corrksdt, sizeof(lda_xc_ksdt_params), p->info->flags);
     break;
   default:
     fprintf(stderr, "Internal error in lda_xc_ksdt\n");
