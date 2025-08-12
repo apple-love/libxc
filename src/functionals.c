@@ -11,6 +11,7 @@
 #include "xc.h"
 #include "funcs_key.c"
 #include <string.h>
+
 #ifdef _MSC_VER
 #define strcasecmp _stricmp
 #define strncasecmp _strnicmp
@@ -273,7 +274,19 @@ void xc_func_nullify(xc_func_type *func)
   func->tau_threshold   = 0.0;
 }
 
+
 int xc_func_init(xc_func_type *func, int functional, int nspin)
+{
+  /* check if cpu or gpu version is compiled */
+#ifdef HAVE_CUDA
+  int flags = XC_FLAGS_ON_DEVICE;
+#else
+  int flags = 0;
+#endif 
+  return xc_func_init_flags(func, functional, nspin, flags);
+}
+
+int xc_func_init_flags(xc_func_type *func, int functional, int nspin, int flags)
 {
   int number;
 
@@ -327,7 +340,9 @@ int xc_func_init(xc_func_type *func, int functional, int nspin)
     return -2; /* family not found */
   }
   func->info = finfo;
-
+  /*Checks if new flags should be set */
+  /*only certain flags are currently transmitted to auxilliary functionals for hybrid functionals (new flags have   to be included in mix_func.c)*/ 
+  func->info->flags = func->info->flags | flags;
 #ifdef XC_ENFORCE_FERMI_HOLE_CURVATURE
   /* Set the flag to enforce Fermi curvature by default */
   func->info->flags = func->info->flags | XC_FLAGS_ENFORCE_FHC;
