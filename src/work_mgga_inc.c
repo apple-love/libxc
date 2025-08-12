@@ -106,88 +106,91 @@ WORK_MGGA(ORDER_TXT, SPIN_TXT)
  const double *rho, const double *sigma, const double *lapl, const double *tau,
  xc_mgga_out_params *out)
 {
-
 #ifdef XC_DEBUG
-  /* This throws an exception when floating point errors are encountered */
-  //feenableexcept(FE_DIVBYZERO | FE_INVALID | FE_OVERFLOW);
+    /* This throws an exception when floating point errors are encountered */
+    //feenableexcept(FE_DIVBYZERO | FE_INVALID | FE_OVERFLOW);
 #endif
-
+  if ((p->info->flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE){
 #ifdef HAVE_CUDA
-  //make a copy of 'p' and 'out' since they might be in host-only memory
-  XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc(sizeof(XC(func_type)));
-  xc_mgga_out_params *outcuda = (xc_mgga_out_params *) libxc_malloc(sizeof(xc_mgga_out_params));
+    //make a copy of 'p' and 'out' since they might be in host-only memory
+    XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc(sizeof(XC(func_type)));
+    xc_mgga_out_params *outcuda = (xc_mgga_out_params *) libxc_malloc(sizeof(xc_mgga_out_params));
 
-  cudaMemcpy(pcuda, p, sizeof(XC(func_type)), cudaMemcpyHostToDevice);
-  cudaMemcpy(outcuda, out, sizeof(xc_mgga_out_params), cudaMemcpyHostToDevice);
+    cudaMemcpy(pcuda, p, sizeof(XC(func_type)), cudaMemcpyHostToDevice);
+    cudaMemcpy(outcuda, out, sizeof(xc_mgga_out_params), cudaMemcpyHostToDevice);
 
-  size_t nblocks = np/CUDA_BLOCK_SIZE;
-  if(np != nblocks*CUDA_BLOCK_SIZE) nblocks++;
+    size_t nblocks = np/CUDA_BLOCK_SIZE;
+    if(np != nblocks*CUDA_BLOCK_SIZE) nblocks++;
 
-  WORK_MGGA_GPU(ORDER_TXT, SPIN_TXT)<<<nblocks, CUDA_BLOCK_SIZE>>>
-    (pcuda, np, rho, sigma, lapl, tau, outcuda);
+    WORK_MGGA_GPU(ORDER_TXT, SPIN_TXT)<<<nblocks, CUDA_BLOCK_SIZE>>>
+      (pcuda, np, rho, sigma, lapl, tau, outcuda);
 
-  libxc_free(pcuda);
-  libxc_free(outcuda);
+    libxc_free(pcuda);
+    libxc_free(outcuda);
 #else
-  for (size_t ip = 0; ip < np; ip++) {
-    WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, sigma, lapl, tau, out);
-  }
+    fprintf(stderr, "Error\n");
+    exit(EXIT_FAILURE);
 #endif
+  }else{
+    for (size_t ip = 0; ip < np; ip++) {
+      WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, sigma, lapl, tau, out);
+    }
     /* check for NaNs */
 #ifdef XC_DEBUG
-  for(size_t ip = 0; ip < np; ip++){
-    const xc_dimensions *dim = &(p->dim);
-    int ii, is_OK = 1;
+    for(size_t ip = 0; ip < np; ip++){
+      const xc_dimensions *dim = &(p->dim);
+      int ii, is_OK = 1;
 
-    if(out->zk != NULL)
-      is_OK = is_OK & isfinite(out->VAR(zk, ip, 0));
+      if(out->zk != NULL)
+        is_OK = is_OK & isfinite(out->VAR(zk, ip, 0));
 
-    if(out->vrho != NULL){
-      for(ii=0; ii < dim->vrho; ii++)
-        is_OK = is_OK && isfinite(out->VAR(vrho, ip, ii));
-      for(ii=0; ii < dim->vsigma; ii++)
-        is_OK = is_OK && isfinite(out->VAR(vsigma, ip, ii));
-      if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
-        for(ii=0; ii < dim->vlapl; ii++)
-          is_OK = is_OK && isfinite(out->VAR(vlapl, ip, ii));
-      if(p->info->flags & XC_FLAGS_NEEDS_TAU)
-        for(ii=0; ii < dim->vtau; ii++)
-          is_OK = is_OK && isfinite(out->VAR(vtau, ip, ii));
-    }
-
-    if(!is_OK){
-      printf("Problem in the evaluation of the functional\n");
-      if(p->nspin == XC_UNPOLARIZED){
-        printf("./xc-get_data %d 1 ", p->info->number);
-        if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
-          printf("%le 0.0 %le 0.0 0.0 %le 0.0 %le 0.0\n",
-                 VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0), VAR(tau, ip, 0));
-        else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
-          printf("%le 0.0 %le 0.0 0.0 %le 0.0 0.0 0.0\n",
-                 VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0));
-        else
-          printf("%le 0.0 %le 0.0 0.0 0.0 0.0 %le 0.0\n",
-                 VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(tau, ip, 0));
-      }else{
-        printf("./xc-get_data %d 2 ", p->info->number);
-        if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
-          printf("%le %le %le %le %le %le %le %le %le\n",
-                 VAR(rho, ip, 0), VAR(rho, ip, 1),
-                 VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
-                 VAR(lapl, ip, 0), VAR(lapl, ip, 1),
-                 VAR(tau, ip, 0), VAR(tau, ip, 1));
-        else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
-          printf("%le %le %le %le %le %le %le 0.0 0.0\n",
-                 VAR(rho, ip, 0), VAR(rho, ip, 1),
-                 VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
-                 VAR(lapl, ip, 0), VAR(lapl, ip, 1));
-        else
-          printf("%le %le %le %le %le 0.0 0.0 %le %le\n",
-                 VAR(rho, ip, 0), VAR(rho, ip, 1),
-                 VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
-                 VAR(tau, ip, 0), VAR(tau, ip, 1));
+      if(out->vrho != NULL){
+        for(ii=0; ii < dim->vrho; ii++)
+          is_OK = is_OK && isfinite(out->VAR(vrho, ip, ii));
+        for(ii=0; ii < dim->vsigma; ii++)
+          is_OK = is_OK && isfinite(out->VAR(vsigma, ip, ii));
+        if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
+          for(ii=0; ii < dim->vlapl; ii++)
+            is_OK = is_OK && isfinite(out->VAR(vlapl, ip, ii));
+        if(p->info->flags & XC_FLAGS_NEEDS_TAU)
+          for(ii=0; ii < dim->vtau; ii++)
+            is_OK = is_OK && isfinite(out->VAR(vtau, ip, ii));
       }
-    }
-  }   /* for(ip) */
+
+      if(!is_OK){
+        printf("Problem in the evaluation of the functional\n");
+        if(p->nspin == XC_UNPOLARIZED){
+          printf("./xc-get_data %d 1 ", p->info->number);
+          if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
+            printf("%le 0.0 %le 0.0 0.0 %le 0.0 %le 0.0\n",
+                   VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0), VAR(tau, ip, 0));
+          else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
+            printf("%le 0.0 %le 0.0 0.0 %le 0.0 0.0 0.0\n",
+                   VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0));
+          else
+            printf("%le 0.0 %le 0.0 0.0 0.0 0.0 %le 0.0\n",
+                   VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(tau, ip, 0));
+        }else{
+          printf("./xc-get_data %d 2 ", p->info->number);
+          if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
+            printf("%le %le %le %le %le %le %le %le %le\n",
+                   VAR(rho, ip, 0), VAR(rho, ip, 1),
+                   VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
+                   VAR(lapl, ip, 0), VAR(lapl, ip, 1),
+                   VAR(tau, ip, 0), VAR(tau, ip, 1));
+          else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
+            printf("%le %le %le %le %le %le %le 0.0 0.0\n",
+                   VAR(rho, ip, 0), VAR(rho, ip, 1),
+                   VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
+                   VAR(lapl, ip, 0), VAR(lapl, ip, 1));
+          else
+            printf("%le %le %le %le %le 0.0 0.0 %le %le\n",
+                   VAR(rho, ip, 0), VAR(rho, ip, 1),
+                   VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
+                   VAR(tau, ip, 0), VAR(tau, ip, 1));
+        }
+      }
+    }   /* for(ip) */
 #endif
+  }
 }
