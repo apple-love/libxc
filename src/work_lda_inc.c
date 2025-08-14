@@ -75,8 +75,8 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
   if ((p->info->flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE){
 #ifdef HAVE_CUDA
     //make a copy of 'p' and 'out' since they might be in host-only memory
-    XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc(sizeof(XC(func_type)), p->info->flags);
-    xc_lda_out_params *outcuda = (xc_lda_out_params *) libxc_malloc(sizeof(xc_lda_out_params), p->info->flags);
+    XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc_flags(sizeof(XC(func_type)), p->info->flags);
+    xc_lda_out_params *outcuda = (xc_lda_out_params *) libxc_malloc_flags(sizeof(xc_lda_out_params), p->info->flags);
 
     cudaMemcpy(pcuda, p, sizeof(XC(func_type)), cudaMemcpyHostToDevice);
     cudaMemcpy(outcuda, out, sizeof(xc_lda_out_params), cudaMemcpyHostToDevice);
@@ -87,8 +87,8 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
     WORK_LDA_GPU(ORDER_TXT, SPIN_TXT)<<<nblocks, CUDA_BLOCK_SIZE>>>
       (pcuda, np, rho, outcuda);
 
-    libxc_free(pcuda, p->info->flags);
-    libxc_free(outcuda, p->info->flags);
+    libxc_free_flags(pcuda, p->info->flags);
+    libxc_free_flags(outcuda, p->info->flags);
 #else 
     fprintf(stderr, "Error\n");
     exit(EXIT_FAILURE);

@@ -255,7 +255,7 @@ xc_func_type *xc_func_alloc_flags(int flags)
 {
   xc_func_type *func;
 
-  func = (xc_func_type *) libxc_malloc (sizeof (xc_func_type), flags);
+  func = (xc_func_type *) libxc_malloc_flags (sizeof (xc_func_type), flags);
   return func;
 }
 
@@ -310,9 +310,9 @@ int xc_func_init_flags(xc_func_type *func, int functional, int nspin, int flags)
   func->nspin       = nspin;
 
   // we have to make a copy because the *_known_funct arrays live in
-  // host memory (libxc_malloc instead returns memory than can be read
+  // host memory (libxc_malloc_flags instead returns memory than can be read
   // from GPU and CPU).
-  xc_func_info_type * finfo = (xc_func_info_type *) libxc_malloc(sizeof(xc_func_info_type), flags);
+  xc_func_info_type * finfo = (xc_func_info_type *) libxc_malloc_flags(sizeof(xc_func_info_type), flags);
 
   // initialize the dimension structure
   memset(&(func->dim), 0, sizeof(xc_dimensions));
@@ -376,7 +376,7 @@ int xc_func_init_flags(xc_func_type *func, int functional, int nspin, int flags)
 
   /* see if we need to initialize the external parameters */
   if(func->info->ext_params.n > 0) {
-    func->ext_params = (double *) libxc_malloc(func->info->ext_params.n * sizeof(double), func->info->flags);
+    func->ext_params = (double *) libxc_malloc_flags(func->info->ext_params.n * sizeof(double), func->info->flags);
     xc_func_set_ext_params(func, func->info->ext_params.values);
 
     /* sanity check external parameter names and descriptions */
@@ -416,29 +416,29 @@ void xc_func_end(xc_func_type *func)
 
     for(ii=0; ii<func->n_func_aux; ii++){
       xc_func_end(func->func_aux[ii]);
-      libxc_free(func->func_aux[ii], func->info->flags);
+      libxc_free_flags(func->func_aux[ii], func->info->flags);
     }
-    libxc_free(func->func_aux, func->info->flags);
+    libxc_free_flags(func->func_aux, func->info->flags);
   }
 
   /* deallocate coefficients for mixed functionals */
   if(func->mix_coef != NULL)
-    libxc_free(func->mix_coef, func->info->flags);
+    libxc_free_flags(func->mix_coef, func->info->flags);
 
   /* deallocate any used parameter */
   if(func->ext_params != NULL)
-    libxc_free(func->ext_params, func->info->flags);
+    libxc_free_flags(func->ext_params, func->info->flags);
   if(func->params != NULL)
-    libxc_free(func->params, func->info->flags);
+    libxc_free_flags(func->params, func->info->flags);
 
-  libxc_free((void *) func->info, func->info->flags);
+  libxc_free_flags((void *) func->info, func->info->flags);
 
   xc_func_nullify(func);
 }
 
 void  xc_func_free(xc_func_type *p)
 {
-  libxc_free(p, p->info->flags);
+  libxc_free_flags(p, p->info->flags);
 }
 
 const xc_func_info_type *xc_func_get_info(const xc_func_type *p)

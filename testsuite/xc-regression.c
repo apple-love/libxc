@@ -77,31 +77,31 @@ void allocate_memory(values_t *data, int nspin, int order, int flags)
 
   switch(nspin) {
     case (XC_UNPOLARIZED):
-      data->rho = (double*) libxc_calloc(data->n, sizeof(double), flags);
-      data->sigma = (double*) libxc_calloc(data->n, sizeof(double), flags);
-      data->lapl = (double*) libxc_calloc(data->n, sizeof(double), flags);
-      data->tau = (double*) libxc_calloc(data->n, sizeof(double), flags);
+      data->rho = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+      data->sigma = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+      data->lapl = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+      data->tau = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
       switch (order) {
         case (3):
-          data->v3rho3 = (double*) libxc_calloc(data->n, sizeof(double), flags);
+          data->v3rho3 = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
         case (2):
-          data->v2rho2 = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2tau2 = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2lapl2 = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2rhotau = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2rholapl = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2lapltau = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2sigma2 = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2rhosigma = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2sigmatau = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->v2sigmalapl = (double*) libxc_calloc(data->n, sizeof(double), flags);
+          data->v2rho2 = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2tau2 = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2lapl2 = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2rhotau = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2rholapl = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2lapltau = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2sigma2 = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2rhosigma = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2sigmatau = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->v2sigmalapl = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
         case (1):
-          data->vrho = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->vsigma = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->vlapl = (double*) libxc_calloc(data->n, sizeof(double), flags);
-          data->vtau = (double*) libxc_calloc(data->n, sizeof(double), flags);
+          data->vrho = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->vsigma = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->vlapl = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
+          data->vtau = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
         case (0):
-          data->zk = (double*) libxc_calloc(data->n, sizeof(double), flags);
+          data->zk = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
           break;
         default:
           fprintf(stderr, "order = %i not recognized.\n", order);
@@ -110,31 +110,31 @@ void allocate_memory(values_t *data, int nspin, int order, int flags)
       break;
 
     case (XC_POLARIZED):
-      data->rho = (double*) libxc_calloc(2*data->n, sizeof(double), flags);
-      data->sigma = (double*) libxc_calloc(3*data->n, sizeof(double), flags);
-      data->lapl = (double*) libxc_calloc(2*data->n, sizeof(double), flags);
-      data->tau = (double*) libxc_calloc(2*data->n, sizeof(double), flags);
+      data->rho = (double*) libxc_calloc_flags(2*data->n, sizeof(double), flags);
+      data->sigma = (double*) libxc_calloc_flags(3*data->n, sizeof(double), flags);
+      data->lapl = (double*) libxc_calloc_flags(2*data->n, sizeof(double), flags);
+      data->tau = (double*) libxc_calloc_flags(2*data->n, sizeof(double), flags);
       switch (order) {
         case (3):
-          data->v3rho3 = (double*) libxc_calloc(4*data->n, sizeof(double), flags);
+          data->v3rho3 = (double*) libxc_calloc_flags(4*data->n, sizeof(double), flags);
         case (2):
-          data->v2rho2 = (double*) libxc_calloc(3*data->n, sizeof(double), flags);
-          data->v2tau2 = (double*) libxc_calloc(3*data->n, sizeof(double), flags);
-          data->v2lapl2 = (double*) libxc_calloc(3*data->n, sizeof(double), flags);
-          data->v2rhotau = (double*) libxc_calloc(4*data->n, sizeof(double), flags);
-          data->v2rholapl = (double*) libxc_calloc(4*data->n, sizeof(double), flags);
-          data->v2lapltau = (double*) libxc_calloc(4*data->n, sizeof(double), flags);
-          data->v2sigma2 = (double*) libxc_calloc(6*data->n, sizeof(double), flags);
-          data->v2rhosigma = (double*) libxc_calloc(6*data->n, sizeof(double), flags);
-          data->v2sigmatau = (double*) libxc_calloc(6*data->n, sizeof(double), flags);
-          data->v2sigmalapl = (double*) libxc_calloc(6*data->n, sizeof(double), flags);
+          data->v2rho2 = (double*) libxc_calloc_flags(3*data->n, sizeof(double), flags);
+          data->v2tau2 = (double*) libxc_calloc_flags(3*data->n, sizeof(double), flags);
+          data->v2lapl2 = (double*) libxc_calloc_flags(3*data->n, sizeof(double), flags);
+          data->v2rhotau = (double*) libxc_calloc_flags(4*data->n, sizeof(double), flags);
+          data->v2rholapl = (double*) libxc_calloc_flags(4*data->n, sizeof(double), flags);
+          data->v2lapltau = (double*) libxc_calloc_flags(4*data->n, sizeof(double), flags);
+          data->v2sigma2 = (double*) libxc_calloc_flags(6*data->n, sizeof(double), flags);
+          data->v2rhosigma = (double*) libxc_calloc_flags(6*data->n, sizeof(double), flags);
+          data->v2sigmatau = (double*) libxc_calloc_flags(6*data->n, sizeof(double), flags);
+          data->v2sigmalapl = (double*) libxc_calloc_flags(6*data->n, sizeof(double), flags);
         case (1):
-          data->vrho = (double*) libxc_calloc(2*data->n, sizeof(double), flags);
-          data->vsigma = (double*) libxc_calloc(3*data->n, sizeof(double), flags);
-          data->vlapl = (double*) libxc_calloc(2*data->n, sizeof(double), flags);
-          data->vtau = (double*) libxc_calloc(2*data->n, sizeof(double), flags);
+          data->vrho = (double*) libxc_calloc_flags(2*data->n, sizeof(double), flags);
+          data->vsigma = (double*) libxc_calloc_flags(3*data->n, sizeof(double), flags);
+          data->vlapl = (double*) libxc_calloc_flags(2*data->n, sizeof(double), flags);
+          data->vtau = (double*) libxc_calloc_flags(2*data->n, sizeof(double), flags);
         case (0):
-          data->zk = (double*) libxc_calloc(data->n, sizeof(double), flags);
+          data->zk = (double*) libxc_calloc_flags(data->n, sizeof(double), flags);
           break;
         default:
           fprintf(stderr, "order = %i not recognized.\n", order);
@@ -149,7 +149,7 @@ void allocate_memory(values_t *data, int nspin, int order, int flags)
 }
 
 
-#define FREE_NULL(p, flags) {if(p!=NULL) {libxc_free(p, flags);}; p=NULL;}
+#define FREE_NULL(p, flags) {if(p!=NULL) {libxc_free_flags(p, flags);}; p=NULL;}
 
 void free_memory(values_t *val, int flags)
 {
