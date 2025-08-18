@@ -1,0 +1,65 @@
+
+import pylibxc
+import pytest
+import numpy
+from pylibxc.example_densities import test_data
+
+
+def test_mgga_c_tm_H_2_zk():
+    # Prepare the input
+    inp = test_data["H"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_tm", 2)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["zk"].flatten()
+    ref_tgt = numpy.asarray([-9.867379514937821e-11, -1.942290776918577e-11, -5.770138180684700e-12, -3.870068561717621e-16, -5.496429309581551e-18])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-08
+
+
+def test_mgga_c_tm_H_2_vrho():
+    # Prepare the input
+    inp = test_data["H"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_tm", 2)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vrho"].flatten()
+    ref_tgt = numpy.asarray([-6.412739191032278e-02, -6.412806689281403e-02, -3.635752500063642e-02, -3.635674312143827e-02, -1.617478310855634e-02, -1.617448765482889e-02, -3.172051327827518e-04, -3.172051244571553e-04, -4.663857949330583e-10, -4.663826390237746e-10])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
+
+
+def test_mgga_c_tm_H_2_vsigma():
+    # Prepare the input
+    inp = test_data["H"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_tm", 2)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vsigma"].flatten()
+    ref_tgt = numpy.asarray([2.623015054173825e+00, 5.246030108347650e+00, 2.623015054173825e+00, 4.503387712629728e-02, 9.006775425259456e-02, 4.503387712629728e-02, 9.419907197781081e-02, 1.883981439556216e-01, 9.419907197781081e-02, 9.521225331786080e-02, 1.904245066374558e-01, 4.257889012905916e-01, 9.938099197800182e-04, 1.987619839168491e-03, 9.863526896389638e-04])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
+
+
+def test_mgga_c_tm_H_2_vtau():
+    # Prepare the input
+    inp = test_data["H"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_tm", 2)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vtau"].flatten()
+    ref_tgt = numpy.asarray([-6.255850511119789e+00, -6.182509960461267e+00, -7.742626382886177e-02, -7.616412850374940e-02, -3.240645915260105e-02, -3.228871222511655e-02, -6.238664415771062e-04, -6.238502800849655e-04, -6.808566075974125e-10, -6.808566129057391e-10])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05

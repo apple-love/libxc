@@ -1,0 +1,65 @@
+
+import pylibxc
+import pytest
+import numpy
+from pylibxc.example_densities import test_data
+
+
+def test_mgga_c_pkzb_H_restr_1_zk():
+    # Prepare the input
+    inp = test_data["H_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_pkzb", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["zk"].flatten()
+    ref_tgt = numpy.asarray([-4.853378232097962e-02, -4.019919348307275e-02, -2.357199912428998e-02, -7.032115977838114e-04, -6.402212887558249e-10])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-08
+
+
+def test_mgga_c_pkzb_H_restr_1_vrho():
+    # Prepare the input
+    inp = test_data["H_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_pkzb", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vrho"].flatten()
+    ref_tgt = numpy.asarray([-7.949207556338356e-02, -6.530831265144682e-02, -5.474073350085726e-02, -3.717740270539018e-03, -3.920905762175631e-09])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
+
+
+def test_mgga_c_pkzb_H_restr_1_vsigma():
+    # Prepare the input
+    inp = test_data["H_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_pkzb", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vsigma"].flatten()
+    ref_tgt = numpy.asarray([1.018358397872854e+00, 9.793718114211657e-03, 4.164528921840219e-02, 2.687628033328031e-01, 2.130894827776587e-03])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
+
+
+def test_mgga_c_pkzb_H_restr_1_vtau():
+    # Prepare the input
+    inp = test_data["H_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("mgga_c_pkzb", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vtau"].flatten()
+    ref_tgt = numpy.asarray([-2.427528543583036e+00, 6.390255033433863e-04, 1.270586478635040e-02, 6.982422747318350e-04, 4.089163471854093e-10])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05

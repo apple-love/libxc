@@ -1,0 +1,65 @@
+
+import pylibxc
+import pytest
+import numpy
+from pylibxc.example_densities import test_data
+
+
+def test_hyb_mgga_x_revm11_Li_restr_1_zk():
+    # Prepare the input
+    inp = test_data["Li_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("hyb_mgga_x_revm11", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["zk"].flatten()
+    ref_tgt = numpy.asarray([-1.042131745209491e+00, -6.499889281767312e-01, -1.899312164815862e-01, -1.284562483052011e-02, -2.042438620823969e-03, -7.746098140849857e-05, -4.374304853549907e-10])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-08
+
+
+def test_hyb_mgga_x_revm11_Li_restr_1_vrho():
+    # Prepare the input
+    inp = test_data["Li_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("hyb_mgga_x_revm11", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vrho"].flatten()
+    ref_tgt = numpy.asarray([-1.794487613574002e+00, -7.927843027280029e-01, -2.337820089774952e-01, -2.816257528411284e-02, -3.135996888131583e-03, -1.541617689575837e-04, -8.748581608079230e-10])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
+
+
+def test_hyb_mgga_x_revm11_Li_restr_1_vsigma():
+    # Prepare the input
+    inp = test_data["Li_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("hyb_mgga_x_revm11", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vsigma"].flatten()
+    ref_tgt = numpy.asarray([9.522483824903416e-05, 2.387669002622388e-04, -9.154665115884430e-03, 6.350682283799046e-01, -1.380237269328297e+00, -2.663101030454208e-03, -4.382267042497168e-06])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
+
+
+def test_hyb_mgga_x_revm11_Li_restr_1_vtau():
+    # Prepare the input
+    inp = test_data["Li_restr"]
+
+    # Get the functional
+    feval = pylibxc.LibXCFunctional("hyb_mgga_x_revm11", 1)
+
+    # Evaluate the data
+    out = feval.compute(inp, do_exc=True, do_vxc=True, do_fxc=False, do_kxc=False, do_lxc=False)
+    tgt = out["vtau"].flatten()
+    ref_tgt = numpy.asarray([3.512232205199445e-02, -3.030846681469839e-02, -6.810525414827717e-03, 7.914269984448268e-02, -2.222462527555243e-03, -5.163725244210643e-11, -3.105162406098114e-26])
+    error = numpy.max(numpy.abs(tgt-ref_tgt))/(1.0+numpy.max([numpy.abs(tgt), numpy.abs(ref_tgt)]))
+    assert error < 5e-05
