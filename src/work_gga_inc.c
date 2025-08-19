@@ -32,10 +32,9 @@
 
 GPU_DEVICE_FUNCTION FORCE_INLINE static void
 WORK_GGA_KERNEL(ORDER_TXT, SPIN_TXT)
-(const XC(func_type) *p, size_t ip, size_t np, const double *rho, const double *sigma,
+(const XC(func_type) *p, size_t ip, const double *rho, const double *sigma,
          xc_gga_out_params *out)
 {
-  if(ip >= np) return;
   double dens;
   double my_rho[2] = {0.0, 0.0};
   double my_sigma[3] = {0.0, 0.0, 0.0};
@@ -72,7 +71,7 @@ const double *rho, const double *sigma, xc_gga_out_params *out)
 {
   size_t ip = blockIdx.x*blockDim.x + threadIdx.x;
   if (ip >= np) return;
-  WORK_GGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, sigma, out);
+  WORK_GGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, sigma, out);
 }
 #endif
 
@@ -111,7 +110,7 @@ WORK_GGA(ORDER_TXT, SPIN_TXT)
 #endif
   }else{
     for (size_t ip = 0; ip < np; ip++) {
-      WORK_GGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, sigma, out);
+      WORK_GGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, sigma, out);
     }
     /* check for NaNs */
 #ifdef XC_DEBUG

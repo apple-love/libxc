@@ -32,7 +32,7 @@
 
 GPU_FUNCTION FORCE_INLINE static void
 WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)
-(const XC(func_type) *p, size_t ip, size_t np, const double *rho, xc_lda_out_params *out)
+(const XC(func_type) *p, size_t ip, const double *rho, xc_lda_out_params *out)
 {
   double dens;
   double my_rho[2] = {0.0, 0.0};
@@ -58,7 +58,7 @@ WORK_LDA_GPU(ORDER_TXT, SPIN_TXT)
 {
   size_t ip = blockIdx.x*blockDim.x + threadIdx.x;
   if(ip >= np) return;
-  WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, out);
+  WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, out);
 }
 #endif
 
@@ -95,7 +95,7 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
 #endif 
   }else{
     for (size_t ip = 0; ip < np; ip++) {
-    WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, out);
+    WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, out);
     }
 
       /* check for NaNs */

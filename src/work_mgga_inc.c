@@ -32,7 +32,7 @@
 
 GPU_DEVICE_FUNCTION FORCE_INLINE static void
 WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)
-(const XC(func_type) *p, size_t ip, size_t np,
+(const XC(func_type) *p, size_t ip,
  const double *rho, const double *sigma, const double *lapl, const double *tau,
  xc_mgga_out_params *out)
 {
@@ -96,7 +96,7 @@ WORK_MGGA_GPU(ORDER_TXT, SPIN_TXT)
 
   size_t ip = blockIdx.x * blockDim.x + threadIdx.x;
   if(ip >= np) return;
-  WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, sigma, lapl, tau, out);
+  WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, sigma, lapl, tau, out);
 }
 #endif
 
@@ -133,7 +133,7 @@ WORK_MGGA(ORDER_TXT, SPIN_TXT)
 #endif
   }else{
     for (size_t ip = 0; ip < np; ip++) {
-      WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, np, rho, sigma, lapl, tau, out);
+      WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, sigma, lapl, tau, out);
     }
     /* check for NaNs */
 #ifdef XC_DEBUG
