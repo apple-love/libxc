@@ -149,9 +149,10 @@ void allocate_memory(values_t *data, int nspin, int order, int flags)
 }
 
 
-#define FREE_NULL(p, flags) {if(p!=NULL) {libxc_free_flags(p, flags);}; p=NULL;}
+#define FREE_NULL(p, flags) do {if(p!=NULL) {libxc_free_flags(p, flags);}; p=NULL;} while(0)
 
-void free_memory(values_t *val, int flags)
+
+void free_memory_flags(values_t *val, int flags)
 {
   FREE_NULL(val->rho, flags);
   FREE_NULL(val->sigma, flags);
@@ -175,7 +176,18 @@ void free_memory(values_t *val, int flags)
   FREE_NULL(val->v3rho3, flags);
 }
 
-void drop_laplacian(values_t *val, int flags)
+
+void free_memory(values_t *val)
+{
+#ifdef HAVE_CUDA
+  free_memory_flags(val, XC_FLAGS_ON_DEVICE);
+#else 
+  free_memory_flags(val, 0);
+#endif
+}
+
+
+void drop_laplacian_flags(values_t *val, int flags)
 {
   FREE_NULL(val->lapl, flags);
   FREE_NULL(val->vlapl, flags);
@@ -185,7 +197,16 @@ void drop_laplacian(values_t *val, int flags)
   FREE_NULL(val->v2sigmalapl, flags);
 }
 
-void drop_tau(values_t *val, int flags)
+void drop_laplacian(values_t *val)
+{
+#ifdef HAVE_CUDA
+  drop_laplacian_flags(val, XC_FLAGS_ON_DEVICE);
+#else
+  drop_laplacian_flags(val, 0);
+#endif
+}
+
+void drop_tau_flags(values_t *val, int flags)
 {
   FREE_NULL(val->tau, flags);
   FREE_NULL(val->vtau, flags);
@@ -193,6 +214,15 @@ void drop_tau(values_t *val, int flags)
   FREE_NULL(val->v2rhotau, flags);
   FREE_NULL(val->v2lapltau, flags);
   FREE_NULL(val->v2sigmatau, flags);
+}
+
+void drop_tau(values_t *val)
+{
+#ifdef HAVE_CUDA
+  drop_tau_flags(val, XC_FLAGS_ON_DEVICE);
+#else
+  drop_tau_flags(val, 0);
+#endif
 }
 
 values_t read_data(const char *file, int nspin, int order, int flags) {
@@ -244,7 +274,7 @@ values_t read_data(const char *file, int nspin, int order, int flags) {
     cp=fgets(buf,BUFSIZE,in);
     if(cp!=buf) {
       fprintf(stderr,"Read error on line %i.\n",i+1);
-      free_memory(&data, flags);
+      free_memory_flags(&data, flags);
       exit(5);
     }
     /* Read data */
@@ -254,7 +284,7 @@ values_t read_data(const char *file, int nspin, int order, int flags) {
     /* Error control */
     if(nsucc!=9) {
       fprintf(stderr,"Read error on line %i: only %i entries read.\n",i+1,nsucc);
-      free_memory(&data, flags);
+      free_memory_flags(&data, flags);
       exit(5);
     }
 
@@ -407,7 +437,7 @@ int main(int argc, char *argv[])
   /* If functional doesn't need laplacian, drop the values and print
      out zeros for the functional value */
   if(!(flags & XC_FLAGS_NEEDS_LAPLACIAN)) {
-    drop_laplacian(&d, flags);
+    drop_laplacian_flags(&d, flags);
     plapl1 = print01;
     plapl2 = print02;
     plapl3 = print03;
@@ -416,7 +446,7 @@ int main(int argc, char *argv[])
     plapltau3 = print03;
   }
   if(!(flags & XC_FLAGS_NEEDS_TAU)) {
-    drop_tau(&d, flags);
+    drop_tau_flags(&d, flags);
     ptau1 = print01;
     ptau2 = print02;
     ptau3 = print03;
@@ -433,7 +463,7 @@ int main(int argc, char *argv[])
     plapltau3 = print03;
   }
   if(!(flags & XC_FLAGS_NEEDS_TAU)) {
-    drop_tau(&d, flags);
+    drop_tau_flags(&d, flags);
     ptau1 = print01;
     ptau2 = print02;
     ptau3 = print03;
@@ -458,7 +488,7 @@ int main(int argc, char *argv[])
       break;
     default:
       fprintf(stderr,"Support for order %i not implemented.\n",order);
-      free_memory(&d, flags);
+      free_memory_flags(&d, flags);
       exit(1);
     }
     break;
@@ -477,7 +507,7 @@ int main(int argc, char *argv[])
       break;
     default:
       fprintf(stderr,"Support for order %i not implemented.\n",order);
-      free_memory(&d, flags);
+      free_memory_flags(&d, flags);
       exit(1);
     }
     break;
@@ -496,14 +526,14 @@ int main(int argc, char *argv[])
       break;
     default:
       fprintf(stderr,"Support for order %i not implemented.\n",order);
-      free_memory(&d, flags);
+      free_memory_flags(&d, flags);
       exit(1);
     }
     break;
 
   default:
     fprintf(stderr,"Support for family %i not implemented.\n",family);
-    free_memory(&d, flags);
+    free_memory_flags(&d, flags);
     exit(1);
   }
 
@@ -512,7 +542,7 @@ int main(int argc, char *argv[])
   out = fopen(fname,"w");
   if(!out) {
     fprintf(stderr,"Error opening output file %s.\n",fname);
-    free_memory(&d, flags);
+    free_memory_flags(&d, flags);
     exit(1);
   }
 
@@ -662,7 +692,7 @@ int main(int argc, char *argv[])
   }
 
   xc_func_end(&func);
-  free_memory(&d, flags);
+  free_memory_flags(&d, flags);
   fclose(out);
 
   return 0;

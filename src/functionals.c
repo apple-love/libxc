@@ -11,7 +11,6 @@
 #include "xc.h"
 #include "funcs_key.c"
 #include <string.h>
-
 #ifdef _MSC_VER
 #define strcasecmp _stricmp
 #define strncasecmp _strnicmp
