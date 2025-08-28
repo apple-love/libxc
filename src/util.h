@@ -389,6 +389,6 @@ void * libxc_calloc_flags(size_t size1, size_t size2, int flags);
 
 void libxc_memset_flags(void* mem, int value, size_t size, int flags);
 
-void libxc_memcpy_flags(void *dest, void const *src, const size_t size, int flags);
+void libxc_memcpy_flags(void *__restrict dest, void const *__restrict src, const size_t size, int flags);
 
 #endif

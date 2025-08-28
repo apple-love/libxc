@@ -280,10 +280,40 @@ libxc_free(void *ptr)
 #endif
 }
 
+#ifdef HAVE_CUDA
+static void check_cuda_error(cudaError_t const err) {
+  if (err != cudaSuccess) {
+    fprintf(stderr, "%s\n", cudaGetErrorString(err));
+    abort();
+  }
+}
+
+static void check_cuda_device_ptr(const void *ptr) {
+  struct cudaPointerAttributes attrs;
+  memset(&attrs, 0, sizeof(attrs));
+  check_cuda_error(cudaPointerGetAttributes(&attrs, ptr));
+  switch (attrs.type) {
+  case cudaMemoryTypeUnregistered:
+      fprintf(stderr, "Cannot free a pointer of type cudaMemoryTypeUnregistered with cudaFree\n");
+      abort();
+  case cudaMemoryTypeHost:
+      fprintf(stderr, "Cannot free a pointer of type cudaMemoryTypeHost with cudaFree\n");
+      abort();
+  case cudaMemoryTypeDevice:
+      break; // all good
+  case cudaMemoryTypeManaged:
+      break; // all good
+  default:
+      abort(); // can't happen
+  }
+}
+#endif
+
 /* choose memory managemend on gpu or cpu at runtime */
 void libxc_free_flags(void *ptr, int flags){
   if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
+    check_cuda_device_ptr(ptr);
     cudaFree(ptr);
 #else
     fprintf(stderr, "Error\n");
@@ -299,7 +329,7 @@ void* libxc_malloc_flags(size_t size, int flags){
   void* mem = NULL;
   if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
-    cudaMallocManaged(&mem, size);
+    check_cuda_error(cudaMallocManaged(&mem, size));
 #else
     fprintf(stderr, "Error\n");
     exit(EXIT_FAILURE);
@@ -315,8 +345,8 @@ void* libxc_calloc_flags(size_t size1, size_t size2, int flags) {
   void* mem = NULL;
   if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
-    cudaMallocManaged(&mem, size1*size2);
-    cudaMemset(mem, 0, size1*size2);
+    check_cuda_error(cudaMallocManaged(&mem, size1*size2));
+    check_cuda_error(cudaMemset(mem, 0, size1*size2));
 #else
     fprintf(stderr, "Error\n");
     exit(EXIT_FAILURE);
@@ -330,7 +360,8 @@ void* libxc_calloc_flags(size_t size1, size_t size2, int flags) {
 void libxc_memset_flags(void* mem, int value, size_t size, int flags){
   if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
-    cudaMemset(mem, value, size);
+    check_cuda_device_ptr(mem);
+    check_cuda_error(cudaMemset(mem, value, size));
 #else
     fprintf(stderr, "Error\n");
     exit(EXIT_FAILURE);
@@ -341,10 +372,12 @@ void libxc_memset_flags(void* mem, int value, size_t size, int flags){
 }
 
 
-void libxc_memcpy_flags(void *dest, void const *src, const size_t size, int flags){
+void libxc_memcpy_flags(void *__restrict dest, void const *__restrict src, const size_t size, int flags){
   if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
-    cudaMemcpy(dest, src, size, cudaMemcpyDefault);
+    check_cuda_device_ptr(dest);
+    check_cuda_device_ptr(src);
+    check_cuda_error(cudaMemcpy(dest, src, size, cudaMemcpyDefault));
 #else
     fprintf(stderr, "Error\n");
     exit(EXIT_FAILURE);
