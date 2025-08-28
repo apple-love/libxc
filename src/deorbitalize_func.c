@@ -120,7 +120,7 @@ xc_mgga_vars_allocate_all_flags(int family, size_t np, const xc_dimensions *dim,
       libxc_memset_flags(*v3sigmalapl2,   0, dim->v3sigmalapl2  *np*sizeof(double), flags);
       *v3sigmalapltau = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v3sigmalapltau, flags);
       libxc_memset_flags(*v3sigmalapltau, 0, dim->v3sigmalapltau*np*sizeof(double), flags);
-      v3sigmatau2    = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v3sigmatau2, flags);
+      *v3sigmatau2    = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v3sigmatau2, flags);
       libxc_memset_flags(*v3sigmatau2,   0, dim->v3sigmatau2  *np*sizeof(double), flags);
       *v3lapl3        = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v3lapl3, flags);
       libxc_memset_flags(*v3lapl3,        0, dim->v3lapl3       *np*sizeof(double), flags);
@@ -165,14 +165,14 @@ xc_mgga_vars_allocate_all_flags(int family, size_t np, const xc_dimensions *dim,
       *v4rhosigma2lapl   = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rhosigma2lapl, flags);
       libxc_memset_flags(*v4rhosigma2lapl,   0, dim->v4rhosigma2lapl  *np*sizeof(double), flags);
       *v4rhosigma2tau    = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rhosigma2tau, flags);
-      libxc_memset_flags(*v4rho2sigmatau, 0, dim->v4rho2sigmatau*np*sizeof(double), flags, flags);
+      libxc_memset_flags(*v4rho2sigmatau, 0, dim->v4rho2sigmatau*np*sizeof(double), flags);
       *v4rhosigmalapl2   = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rhosigmalapl2, flags);
       libxc_memset_flags(*v4rhosigmalapl2,   0, dim->v4rhosigmalapl2  *np*sizeof(double), flags);
       *v4rhosigmalapltau = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rhosigmalapltau, flags);
       libxc_memset_flags(*v4rhosigmalapltau, 0, dim->v4rhosigmalapltau*np*sizeof(double), flags);
       *v4rhosigmatau2    = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rhosigmatau2, flags);
       libxc_memset_flags(*v4rhosigmatau2, 0, dim->v4rhosigmatau2*np*sizeof(double), flags);
-      *v4rholapl3        = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rholapl3), flags;
+      *v4rholapl3        = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rholapl3, flags);
       libxc_memset_flags(*v4rholapl3,        0, dim->v4rholapl3       *np*sizeof(double), flags);
       *v4rholapl2tau     = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4rholapl2tau, flags);
       libxc_memset_flags(*v4rholapl2tau,     0, dim->v4rholapl2tau    *np*sizeof(double), flags);
@@ -184,7 +184,7 @@ xc_mgga_vars_allocate_all_flags(int family, size_t np, const xc_dimensions *dim,
       libxc_memset_flags(*v4sigma3lapl,      0, dim->v4sigma3lapl     *np*sizeof(double), flags);
       *v4sigma3tau       = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4sigma3tau, flags);
       libxc_memset_flags(*v4sigma3tau,    0, dim->v4sigma3tau   *np*sizeof(double), flags);
-      *v4sigma2lapl2     = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4sigma2lapl2), flags;
+      *v4sigma2lapl2     = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4sigma2lapl2, flags);
       libxc_memset_flags(*v4sigma2lapl2,     0, dim->v4sigma2lapl2    *np*sizeof(double), flags);
       *v4sigma2lapltau   = (double *) libxc_malloc_flags(sizeof(double)*np*dim->v4sigma2lapltau, flags);
       libxc_memset_flags(*v4sigma2lapltau,   0, dim->v4sigma2lapltau  *np*sizeof(double), flags);
