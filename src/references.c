@@ -3184,3 +3184,10 @@ func_reference_type xc_ref_vonBarth1972_1629 = {
   "vonBarth1972_1629"
 };
 
+func_reference_type xc_ref_Yang2025_045136 = {
+  "Y. Yang, Y. Yang, K. Chen, M. Morales, and S. Zhang.,  Phys. Rev. B 111, 045136 (2025)",
+  "10.1103/PhysRevB.111.045136",
+  "@article{Yang2025_045136,\n  author = {Yang, Y. and Yang, Y. and Chen, Kun and Morales, M. and Zhang, S.},\n  title = {Two-dimensional homogeneous electron gas with symmetric dual-gate screening: Exchange-correlation functional and other ground-state properties},\n  journal = {Phys. Rev. B},\n  volume = {111},\n  issue = {4},\n  pages = {045136},\n  year = {2025},\n  doi = {10.1103/PhysRevB.111.045136},\n  url = {https://journals.aps.org/prb/abstract/10.1103/PhysRevB.111.045136}\n}\n",
+  "Yang2025_045136"
+};
+

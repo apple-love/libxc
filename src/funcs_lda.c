@@ -71,6 +71,9 @@ extern xc_func_info_type xc_func_info_lda_c_pw_erf;
 extern xc_func_info_type xc_func_info_lda_c_upw92;
 extern xc_func_info_type xc_func_info_lda_c_rpw92;
 extern xc_func_info_type xc_func_info_lda_x_sloc;
+extern xc_func_info_type xc_func_info_lda_x_2d_dgs;
+extern xc_func_info_type xc_func_info_lda_c_2d_dgs;
+extern xc_func_info_type xc_func_info_lda_c_2d_yycmz;
 extern xc_func_info_type xc_func_info_lda_k_gds08_worker;
 
 const xc_func_info_type *xc_lda_known_funct[] = {
@@ -145,6 +148,9 @@ const xc_func_info_type *xc_lda_known_funct[] = {
   &xc_func_info_lda_c_upw92,
   &xc_func_info_lda_c_rpw92,
   &xc_func_info_lda_x_sloc,
+  &xc_func_info_lda_x_2d_dgs,
+  &xc_func_info_lda_c_2d_dgs,
+  &xc_func_info_lda_c_2d_yycmz,
   &xc_func_info_lda_k_gds08_worker,
   NULL
 };
