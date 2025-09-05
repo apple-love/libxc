@@ -23,7 +23,7 @@ lak_ac := 10:
 mgamma := 0.031090690869654897:      (*  (1 - log(2))/Pi^2  *)
 const_Ax := -0.7385587663820223:     (* -3/4 * (3/pi)^(1/3) *)
 const_Ac := RS_FACTOR * const_Ax:
-const_Cs0 := -1.0782073936365606:    (* −16π(3π^2)^(1/3)*2.568/(3000μ)  with μ=10/81, see page 10 of SI *)
+const_Cs0 := -1.0782073936365606:    (* -16π(3π^2)^(1/3)*2.568/(3000μ)  with μ=10/81, see page 10 of SI *)
 
 (* SI eq 12 *)
 lak_ec_rszta := (rs, z, xt, a) -> lak_e0(rs,z, XT2S*xt) + (1-lak_fc(rs,a)) * (lak_e1(rs,z,tt(rs, z, xt)) - lak_e0(rs,z, XT2S*xt)) * lak_gnum(XT2S*xt):
@@ -54,10 +54,10 @@ lak_at := rs, a -> (a-1)/(rs*a):
 lak_fcGE2 := rs -> lak_beta_at(rs) / (f_pw(rs,0)-lak_eclda0(rs)):
 
 (* SI eq 22 *)
-lak_beta_at := rs -> − const_Ac * lak_mu_ac(rs):
+lak_beta_at := rs -> -const_Ac * lak_mu_ac(rs):
 
 (* SI eq 23 *)
-lak_mu_ac := rs -> lak_Cma(rs)*lak_mu_a − lak_mu_ax:
+lak_mu_ac := rs -> lak_Cma(rs)*lak_mu_a - lak_mu_ax:
 
 (* SI eq 24 *)
 lak_e1 := (rs, z, t) -> f_pw(rs, z) + lak_H1(rs, z, t):
@@ -70,7 +70,7 @@ lak_H1 := rs, z, t -> my_piecewise3(lak_beta_t(rs) >=0, lak_H1p(rs,z,t), lak_H1m
 lak_beta_t := rs -> -3/Pi^2 / mphi(0)^2 * lak_mu_sc(rs):
 
 (* SI eq 31 (&32) *)
-lak_mu_sc := rs -> MU_GE * (lak_Cma(rs)*(1+6*lak_mu_a) − (1+6*lak_mu_ax)):
+lak_mu_sc := rs -> MU_GE * (lak_Cma(rs)*(1+6*lak_mu_a) - (1+6*lak_mu_ax)):
 
 (* SI eq 33 *)
 lak_H1p := (rs, z, t) -> mgamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1(A(rs,z)*t^2)) * (1 - lak_g2(A(rs,z)*t^2) + lak_g3(lak_ac*A(rs,z)*t^2)) ):
