@@ -45,10 +45,10 @@ lak_Gc := z -> (1 - lak_G_cnst*(2^(1/3) - 1)*f_zeta(z))*(1 - z^12):
 lak_fc0 := x -> 2/Pi * arctan(Pi/2 * x):
 lak_fc_taylor := x -> eval(convert(eval(series(lak_fc0(b),b=0,9),csgn=-1),polynom),b=x):
 lak_fc_piecewise := x -> my_piecewise3(x <= DBL_EPSILON, lak_fc_taylor(x), lak_fc0(m_max(x,DBL_EPSILON))):
-lak_fc := rs, a -> lak_fc_piecewise(lak_fcGE2(rs) * lak_at(rs,a)):
+lak_fc := (rs, a) -> lak_fc_piecewise(lak_fcGE2(rs) * lak_at(rs,a)):
 
 (* SI eq 20 *)
-lak_at := rs, a -> (a-1)/(rs*a):
+lak_at := (rs, a) -> (a-1)/(rs*a):
 
 (* SI eq 21 *)
 lak_fcGE2 := rs -> lak_beta_at(rs) / (f_pw(rs,0)-lak_eclda0(rs)):
@@ -63,7 +63,7 @@ lak_mu_ac := rs -> lak_Cma(rs)*lak_mu_a - lak_mu_ax:
 lak_e1 := (rs, z, t) -> f_pw(rs, z) + lak_H1(rs, z, t):
 
 (* SI eq 25 (&26-28) *)
-lak_H1 := rs, z, t -> my_piecewise3(lak_beta_t(rs) >=0, lak_H1p(rs,z,t), lak_H1m(rs,z,t) ):
+lak_H1 := (rs, z, t) -> my_piecewise3(lak_beta_t(rs) >=0, lak_H1p(rs,z,t), lak_H1m(rs,z,t) ):
 
 (* SI eq 29 (&30) *)
 (* Ac/ct(zeta=0) = -3/Pi^2 / mphi(0)^2 with mphi(0)=2^(1/3) *)
@@ -79,7 +79,7 @@ lak_H1p := (rs, z, t) -> mgamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1(A(r
 lak_H1m := (rs, z, t) -> mgamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1(-A(rs,z)*t^2)) * (1 - lak_g2(A(rs,z)*t^2) - lak_g3(-(lak_w1(rs,z)+lak_b3c) * A(rs,z)*t^2)) ):
 
 (* SI eq 36 (&35) *)
-lak_w1 := rs, z -> exp(-f_pw(rs, z)/(mgamma*mphi(z)^3)) - 1:
+lak_w1 := (rs, z) -> exp(-f_pw(rs, z)/(mgamma*mphi(z)^3)) - 1:
 
 (* SI eq 37 *)
 lak_g1 := x -> (1 + 4*x)^(-1/4):
