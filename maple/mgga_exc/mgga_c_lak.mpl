@@ -1,5 +1,5 @@
 (*
- Copyright (C) 2025 Timo Lebeda
+ Copyright (C) 2025 Timo Lebeda and Susi Lehtola
 
  This Source Code Form is subject to the terms of the Mozilla Public
  License, v. 2.0. If a copy of the MPL was not distributed with this
@@ -14,7 +14,7 @@ $include "lda_c_pw.mpl"
 $include "mgga_x_lak.mpl"
 
 (* parameters from page 4 of SI *)
-lak_mu_a = -lak_mu_ax/2:
+lak_mu_a := -lak_mu_ax/2:
 lak_b1c := 0.0468:
 lak_b2c := 0.205601:
 lak_chi_zero := 1.55344:
