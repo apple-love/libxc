@@ -20,13 +20,13 @@ lak_b2c := 0.205601:
 lak_chi_zero := 1.55344:
 lak_b3c := 2.85:
 lak_ac := 10:
-mgamma := (1 - log(2))/Pi^2:
+lak_gamma := (1 - log(2))/Pi^2: (* eq 35 *)
 const_Ax := -3/4 * (3/Pi)^(1/3):
 const_Ac := RS_FACTOR * const_Ax:
 const_Cs0 := -16*Pi*(3*Pi^2)^(1/3)*2.568/(3000*MU_GE):
 
 (* SI eq 12 *)
-lak_ec_rszta := (rs, z, xt, a) -> lak_e0(rs,z, XT2S*xt) + (1-lak_fc(rs,a)) * (lak_e1(rs,z,tt(rs, z, xt)) - lak_e0(rs,z, XT2S*xt)) * lak_gnum(XT2S*xt):
+lak_ec_rszta := (rs, z, xt, a) -> lak_e0(rs, z, XT2S*xt) + (1-lak_fc(rs, a)) * (lak_e1(rs, z, tt(rs, z, xt)) - lak_e0(rs, z, XT2S*xt)) * lak_gnum(XT2S*xt):
 
 (* SI eq 13 *)
 lak_e0 := (rs, z, s) -> (lak_eclda0(rs) + lak_H0(rs, s))*lak_Gc(z):
@@ -34,15 +34,18 @@ lak_e0 := (rs, z, s) -> (lak_eclda0(rs) + lak_H0(rs, s))*lak_Gc(z):
 (* SI eq 14 *)
 lak_eclda0 := rs -> -lak_b1c / (1 + lak_b2c*rs):
 
-(* SI eq 15 (&16) *)
-lak_H0 := (rs, s) -> lak_b1c*log(1 + (exp(-lak_eclda0(rs)/lak_b1c) - 1)*(1 - lak_g1(lak_chi_zero*s^2))):
+(* SI eq 15 *)
+lak_H0 := (rs, s) -> lak_b1c*log(1 + lak_w0(rs)*(1 - (1 + 4*lak_chi_zero*s^2)^(-1/4))):
 
-(* SI eq 17 (&18) *)
+(* SI eq 16 *)
+lak_w0 := rs -> exp(-lak_eclda0(rs)/lak_b1c) - 1:
+
+(* SI eq 17 *)
 lak_G_cnst := 2.3631:
 lak_Gc := z -> (1 - lak_G_cnst*(2^(1/3) - 1)*f_zeta(z))*(1 - z^12):
 
 (* SI eq 19 *)
-lak_fc := (rs, a) -> 2/Pi * arctan(Pi/2 * lak_fcGE2(rs) * lak_at(rs,a)):
+lak_fc := (rs, a) -> 2/Pi * arctan(Pi/2 * lak_fcGE2(rs) * lak_at(rs, a)):
 
 (* SI eq 20 *)
 lak_at := (rs, a) -> (a-1)/(rs*a):
@@ -70,25 +73,29 @@ lak_beta_t := rs -> -3/Pi^2 / mphi(0)^2 * lak_mu_sc(rs):
 lak_mu_sc := rs -> MU_GE * (lak_Cma(rs)*(1+6*lak_mu_a) - (1+6*lak_mu_ax)):
 
 (* SI eq 33 *)
-lak_H1p := (rs, z, t) -> mgamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1(A(rs,z)*t^2)) * (1 - lak_g2(A(rs,z)*t^2) + lak_g3(lak_ac*A(rs,z)*t^2)) ):
+lak_H1p := (rs, z, t) -> lak_gamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1p(rs, z, t)) * (1 - lak_g2(rs, z, t) + lak_g3p(rs, z, t)) ):
 
 (* SI eq 34 *)
-lak_H1m := (rs, z, t) -> mgamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1(-A(rs,z)*t^2)) * (1 - lak_g2(A(rs,z)*t^2) - lak_g3(-(lak_w1(rs,z)+lak_b3c) * A(rs,z)*t^2)) ):
+lak_H1m := (rs, z, t) -> lak_gamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1m(rs, z, t)) * (1 - lak_g2(rs, z, t) - lak_g3m(rs, z, t)) ):
 
-(* SI eq 36 (&35) *)
-lak_w1 := (rs, z) -> exp(-f_pw(rs, z)/(mgamma*mphi(z)^3)) - 1:
+(* SI eq 36, note that SI has missing parentheses: phi zeta should be phi(zeta) *)
+lak_w1 := (rs, z) -> exp(-f_pw(rs, z)/(lak_gamma*mphi(z)^3)) - 1:
 
 (* SI eq 37 *)
-lak_g1 := x -> (1 + 4*x)^(-1/4):
+lak_g1p := (rs, z, t) -> (1 + 4*A(rs,z)*t^2)^(-1/4):
+lak_g1m := (rs, z, t) -> (1 - 4*A(rs,z)*t^2)^(-1/4):
 
 (* SI eq 38 *)
-lak_g2 := x -> (1 + x^2)^(-1):
+lak_g2 := (rs, z, t) -> (1 + (A(rs,z)*t^2)^2)^(-1):
 
-(* SI eq 39 (&40) *)
-lak_g3 := x -> (1 + x)^(-1):
+(* SI eq 39 *)
+lak_g3p := (rs, z, t) -> (1 + lak_ac*A(rs,z)*t^2)^(-1):
+
+(* SI eq 40 *)
+lak_g3m := (rs, z, t) -> (1 - (lak_w1(rs,z)+lak_b3c) * A(rs,z) * t^2)^(-1):
 
 (* SI eq 41 *)
-A := (rs, z) -> lak_beta_t(rs) / (mgamma*lak_w1(rs,z)):
+A := (rs, z) -> lak_beta_t(rs) / (lak_gamma*lak_w1(rs,z)):
 
 (* SI eq 62 *)
 lak_Cma := rs -> const_Cs0 * (1 + 0.1*rs^0.65) / ( (1 + 0.065*rs^0.9)*(1 + 0.03*rs^1.2) ):
