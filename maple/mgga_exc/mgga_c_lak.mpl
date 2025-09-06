@@ -20,10 +20,10 @@ lak_b2c := 0.205601:
 lak_chi_zero := 1.55344:
 lak_b3c := 2.85:
 lak_ac := 10:
-mgamma := 0.031090690869654897:      (*  (1 - log(2))/Pi^2  *)
-const_Ax := -0.7385587663820223:     (* -3/4 * (3/pi)^(1/3) *)
+mgamma := (1 - log(2))/Pi^2:
+const_Ax := -3/4 * (3/Pi)^(1/3):
 const_Ac := RS_FACTOR * const_Ax:
-const_Cs0 := -1.0782073936365606:    (* -16π(3π^2)^(1/3)*2.568/(3000μ)  with μ=10/81, see page 10 of SI *)
+const_Cs0 := -16*Pi*(3*Pi^2)^(1/3)*2.568/(3000*MU_GE):
 
 (* SI eq 12 *)
 lak_ec_rszta := (rs, z, xt, a) -> lak_e0(rs,z, XT2S*xt) + (1-lak_fc(rs,a)) * (lak_e1(rs,z,tt(rs, z, xt)) - lak_e0(rs,z, XT2S*xt)) * lak_gnum(XT2S*xt):
