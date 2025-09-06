@@ -35,7 +35,7 @@ lak_e0 := (rs, z, s) -> (lak_eclda0(rs) + lak_H0(rs, s))*lak_Gc(z):
 lak_eclda0 := rs -> -lak_b1c / (1 + lak_b2c*rs):
 
 (* SI eq 15 *)
-lak_H0 := (rs, s) -> lak_b1c*log(1 + lak_w0(rs)*(1 - (1 + 4*lak_chi_zero*s^2)^(-1/4))):
+lak_H0 := (rs, s) -> lak_b1c*log(m_max(DBL_MIN,1 + lak_w0(rs)*(1 - (1 + 4*lak_chi_zero*s^2)^(-1/4)))):
 
 (* SI eq 16 *)
 lak_w0 := rs -> exp(-lak_eclda0(rs)/lak_b1c) - 1:
@@ -44,8 +44,11 @@ lak_w0 := rs -> exp(-lak_eclda0(rs)/lak_b1c) - 1:
 lak_G_cnst := 2.3631:
 lak_Gc := z -> (1 - lak_G_cnst*(2^(1/3) - 1)*f_zeta(z))*(1 - z^12):
 
-(* SI eq 19 *)
-lak_fc := (rs, a) -> 2/Pi * arctan(Pi/2 * lak_fcGE2(rs) * lak_at(rs, a)):
+(* SI eq 19; the expression is ill-behaved for alpha->0 i.e. alpha tilde -> infinity *)
+lak_fc0 := x -> 2/Pi * arctan(Pi/2 * x):
+lak_fc_taylor := x -> eval(convert(eval(series(lak_fc0(y),y=infinity,9),csgn=-1),polynom),y=x):
+lak_fc_piecewise := x -> my_piecewise3(x >= 1/DBL_EPSILON, lak_fc_taylor(x), lak_fc0(m_min(x,1/DBL_EPSILON))):
+lak_fc := (rs, a) -> lak_fc_piecewise(lak_fcGE2(rs) * lak_at(rs,a)):
 
 (* SI eq 20 *)
 lak_at := (rs, a) -> (a-1)/(rs*a):
@@ -73,10 +76,10 @@ lak_beta_t := rs -> -3/Pi^2 / mphi(0)^2 * lak_mu_sc(rs):
 lak_mu_sc := rs -> MU_GE * (lak_Cma(rs)*(1+6*lak_mu_a) - (1+6*lak_mu_ax)):
 
 (* SI eq 33 *)
-lak_H1p := (rs, z, t) -> lak_gamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1p(rs, z, t)) * (1 - lak_g2(rs, z, t) + lak_g3p(rs, z, t)) ):
+lak_H1p := (rs, z, t) -> lak_gamma*mphi(z)^3*log(m_max(1 + lak_w1(rs,z) * (1 - lak_g1p(rs, z, t)) * (1 - lak_g2(rs, z, t) + lak_g3p(rs, z, t)), DBL_MIN)):
 
 (* SI eq 34 *)
-lak_H1m := (rs, z, t) -> lak_gamma*mphi(z)^3*log(1 + lak_w1(rs,z) * (1 - lak_g1m(rs, z, t)) * (1 - lak_g2(rs, z, t) - lak_g3m(rs, z, t)) ):
+lak_H1m := (rs, z, t) -> lak_gamma*mphi(z)^3*log(m_max(1 + lak_w1(rs,z) * (1 - lak_g1m(rs, z, t)) * (1 - lak_g2(rs, z, t) - lak_g3m(rs, z, t)), DBL_MIN)):
 
 (* SI eq 36, note that SI has missing parentheses: phi zeta should be phi(zeta) *)
 lak_w1 := (rs, z) -> exp(-f_pw(rs, z)/(lak_gamma*mphi(z)^3)) - 1:
