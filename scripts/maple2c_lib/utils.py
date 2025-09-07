@@ -249,7 +249,7 @@ dmfd01 := (v0, v1) ->  eval(diff(mf(v0, v1), v1)):
 
 
 def print_c_header(params, out):
-  cmd = "echo -e 'quit;' | maple 2>&1 | head -n 1 | sed 's/^.*Maple/Maple/'"
+  cmd = "echo -e 'quit;' | maple 2>&1 | grep Maple | head -n 1 | sed 's/^.*Maple/Maple/'"
   maple_version = subprocess.check_output(cmd, shell=True).strip()
 
   out.write('''/*
