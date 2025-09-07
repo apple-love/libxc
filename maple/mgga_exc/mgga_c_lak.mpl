@@ -46,7 +46,7 @@ lak_Gc := z -> (1 - lak_G_cnst*(2^(1/3) - 1)*f_zeta(z))*(1 - z^12):
 
 (* SI eq 19; the expression is ill-behaved for alpha->0 i.e. alpha tilde -> infinity *)
 lak_fc0 := x -> 2/Pi * arctan(Pi/2 * x):
-lak_fc_taylor := x -> eval(convert(eval(series(lak_fc0(y),y=infinity,9),csgn=-1),polynom),y=x):
+lak_fc_taylor := x -> eval(convert(eval(series(lak_fc0(y),y=infinity,9),csgn=1),polynom),y=x):
 lak_fc_piecewise := x -> my_piecewise3(x >= 1/DBL_EPSILON, lak_fc_taylor(x), lak_fc0(m_min(x,1/DBL_EPSILON))):
 lak_fc := (rs, a) -> lak_fc_piecewise(lak_fcGE2(rs) * lak_at(rs,a)):
 
@@ -68,9 +68,11 @@ lak_e1 := (rs, z, t) -> f_pw(rs, z) + lak_H1(rs, z, t):
 (* SI eq 25 (&26-28) *)
 lak_H1 := (rs, z, t) -> my_piecewise3(lak_beta_t(rs) >=0, lak_H1p(rs,z,t), lak_H1m(rs,z,t) ):
 
-(* SI eq 29 & 30 *)
-(* Ac/ct(zeta=0) = -3/Pi^2 / mphi(0)^2 with mphi(0)=2^(1/3) *)
-lak_beta_t := rs -> -3/Pi^2 / mphi(0)^2 * lak_mu_sc(rs):
+(* SI eq 27 *)
+lak_ct := z -> (3*Pi^2/16)^(2/3) / mphi(z)^2:
+
+(* SI eq 29; note that equation is wrong in the SI - argument of ct is missing *)
+lak_beta_t := rs -> const_Ac / lak_ct(0) * lak_mu_sc(rs):
 
 (* SI eq 31 (&32) *)
 lak_mu_sc := rs -> MU_GE * (lak_Cma(rs)*(1+6*lak_mu_a) - (1+6*lak_mu_ax)):
@@ -98,7 +100,7 @@ lak_g3p := (rs, z, t) -> (1 + lak_ac*A(rs,z)*t^2)^(-1):
 lak_g3m := (rs, z, t) -> (1 - (lak_w1(rs,z)+lak_b3c) * A(rs,z) * t^2)^(-1):
 
 (* SI eq 41 *)
-A := (rs, z) -> lak_beta_t(rs) / (lak_gamma*lak_w1(rs,z)):
+A := (rs, z) -> lak_beta_t(rs, z) / (lak_gamma*lak_w1(rs,z)):
 
 (* SI eq 62 *)
 lak_Cma := rs -> const_Cs0 * (1 + 0.1*rs^0.65) / ( (1 + 0.065*rs^0.9)*(1 + 0.03*rs^1.2) ):
