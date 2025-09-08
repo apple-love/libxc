@@ -249,6 +249,12 @@ dmfd01 := (v0, v1) ->  eval(diff(mf(v0, v1), v1)):
 
 
 def print_c_header(params, out):
+  # Check for license expiry
+  cmd = "echo -e 'quit;' | maple 2>&1 | grep License | head -n 1"
+  license_expires = subprocess.check_output(cmd, shell=True).strip()
+  if len(license_expires):
+    print(f'Warning: {license_expires.decode("UTF-8")}')
+
   cmd = "echo -e 'quit;' | maple 2>&1 | grep Maple | head -n 1 | sed 's/^.*Maple/Maple/'"
   maple_version = subprocess.check_output(cmd, shell=True).strip()
 
