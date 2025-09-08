@@ -46,7 +46,7 @@ lak_Gc := z -> (1 - lak_G_cnst*(2^(1/3) - 1)*f_zeta(z))*(1 - z^12):
 (* SI eq 19; the expression is ill-behaved for alpha->0 i.e. alpha tilde -> infinity *)
 lak_fc0 := x -> 2/Pi * arctan(Pi/2 * x):
 lak_fc_taylor := x -> eval(convert(eval(series(lak_fc0(y),y=infinity,9),csgn=1),polynom),y=x):
-lak_fc_piecewise := x -> my_piecewise3(x >= 1/DBL_EPSILON, lak_fc_taylor(x), lak_fc0(m_min(x,1/DBL_EPSILON))):
+lak_fc_piecewise := x -> my_piecewise3(x >= 1/DBL_EPSILON, lak_fc_taylor(m_max(x, 1/DBL_EPSILON)), lak_fc0(m_min(x,1/DBL_EPSILON))):
 (* further extends fc(alpha) to negative alpha *)
 lak_fc := (rs, a) -> my_piecewise3(lak_at(rs,a) < 0, 2+lak_fc_piecewise(lak_fcGE2(rs)*m_abs(lak_at(rs,a))), lak_fc_piecewise(lak_fcGE2(rs)*m_abs(lak_at(rs,a)))):
 
