@@ -18,6 +18,6 @@ bpccac_malpha :=  1:
 bpccac_mbeta  := 19:
 
 bpccac_fab := x -> 1/(1 + exp(-bpccac_malpha*(x - bpccac_mbeta))):
-bpccac_f   := x -> (1 - bpccac_fab(x))*pbe_f(x) + bpccac_fab(x)*pw91_f(x):
+bpccac_f := x -> (1 - bpccac_fab(x/2^(1/3)))*pbe_f(x) + bpccac_fab(x/2^(1/3))*pw91_f(x):
 
 f := (rs, z, xt, xs0, xs1) -> gga_exchange(bpccac_f, rs, z, xs0, xs1):
