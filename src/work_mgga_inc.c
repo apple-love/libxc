@@ -128,7 +128,7 @@ WORK_MGGA(ORDER_TXT, SPIN_TXT)
     libxc_free_flags(pcuda, p->info->flags);
     libxc_free_flags(outcuda, p->info->flags);
 #else
-    fprintf(stderr, "Error\n");
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
   }else{

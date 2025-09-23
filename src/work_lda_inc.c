@@ -89,10 +89,10 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
 
     libxc_free_flags(pcuda, p->info->flags);
     libxc_free_flags(outcuda, p->info->flags);
-#else 
-    fprintf(stderr, "Error\n");
+#else
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
-#endif 
+#endif
   }else{
     for (size_t ip = 0; ip < np; ip++) {
     WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, out);

@@ -319,7 +319,7 @@ void libxc_free_flags(void *ptr, int flags){
     check_cuda_device_ptr(ptr);
     cudaFree(ptr);
 #else
-    fprintf(stderr, "Error\n");
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
   } else {
@@ -334,7 +334,7 @@ void* libxc_malloc_flags(size_t size, int flags){
 #ifdef HAVE_CUDA
     check_cuda_error(cudaMallocManaged(&mem, size));
 #else
-    fprintf(stderr, "Error\n");
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
   } else {
@@ -351,7 +351,7 @@ void* libxc_calloc_flags(size_t size1, size_t size2, int flags) {
     check_cuda_error(cudaMallocManaged(&mem, size1*size2));
     check_cuda_error(cudaMemset(mem, 0, size1*size2));
 #else
-    fprintf(stderr, "Error\n");
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
   } else {
@@ -366,7 +366,7 @@ void libxc_memset_flags(void* mem, int value, size_t size, int flags){
     check_cuda_device_ptr(mem);
     check_cuda_error(cudaMemset(mem, value, size));
 #else
-    fprintf(stderr, "Error\n");
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
   } else {
@@ -380,7 +380,7 @@ void libxc_memcpy_flags(void *__restrict dest, void const *__restrict src, const
 #ifdef HAVE_CUDA
     check_cuda_error(cudaMemcpy(dest, src, size, cudaMemcpyDefault));
 #else
-    fprintf(stderr, "Error\n");
+    fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
   } else {
