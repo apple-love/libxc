@@ -11,6 +11,7 @@
 
 #include "util.h"
 
+#include <stdio.h>
 
 /* this function converts the spin-density into total density and
 	 relative magnetization */
@@ -281,23 +282,24 @@ libxc_free(void *ptr)
 }
 
 #ifdef HAVE_CUDA
-static void check_cuda_error(cudaError_t const err) {
+static void check_cuda_error(cudaError_t const err, const char *file, int line, const char *func) {
   if (err != cudaSuccess) {
     fprintf(stderr, "%s\n", cudaGetErrorString(err));
     abort();
   }
 }
+#define check_cuda_error(ptr) (check_cuda_error)(ptr, __FILE__, __LINE__, __func__)
 
-static void check_cuda_device_ptr(const void *ptr) {
+static void check_cuda_device_ptr(const void *ptr, const char *file, int line, const char *func) {
   struct cudaPointerAttributes attrs;
   memset(&attrs, 0, sizeof(attrs));
   check_cuda_error(cudaPointerGetAttributes(&attrs, ptr));
   switch (attrs.type) {
   case cudaMemoryTypeUnregistered:
-      fprintf(stderr, "Cannot free a pointer of type cudaMemoryTypeUnregistered with cudaFree\n");
+      fprintf(stderr, "%s:%d: in %s: cannot use pointer of type cudaMemoryTypeUnregistered here\n", file, line, func);
       abort();
   case cudaMemoryTypeHost:
-      fprintf(stderr, "Cannot free a pointer of type cudaMemoryTypeHost with cudaFree\n");
+      fprintf(stderr, "%s:%d: in %s: cannot use pointer of type cudaMemoryTypeUnregistered here\n", file, line, func);
       abort();
   case cudaMemoryTypeDevice:
       break; // all good
@@ -307,6 +309,7 @@ static void check_cuda_device_ptr(const void *ptr) {
       abort(); // can't happen
   }
 }
+#define check_cuda_device_ptr(ptr) (check_cuda_device_ptr)(ptr, __FILE__, __LINE__, __func__)
 #endif
 
 /* choose memory managemend on gpu or cpu at runtime */
@@ -375,8 +378,6 @@ void libxc_memset_flags(void* mem, int value, size_t size, int flags){
 void libxc_memcpy_flags(void *__restrict dest, void const *__restrict src, const size_t size, int flags){
   if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
-    check_cuda_device_ptr(dest);
-    check_cuda_device_ptr(src);
     check_cuda_error(cudaMemcpy(dest, src, size, cudaMemcpyDefault));
 #else
     fprintf(stderr, "Error\n");

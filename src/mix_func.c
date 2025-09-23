@@ -20,12 +20,12 @@ xc_mix_init(xc_func_type *p, int n_funcs, const int *funcs_id, const double *mix
 
   assert(p != NULL);
   assert(p->func_aux == NULL && p->mix_coef == NULL);
+  flags = p->info->flags & XC_FLAGS_ON_DEVICE;
 
   /* allocate structures needed for mixed functional */
   p->n_func_aux = n_funcs;
   p->mix_coef   = (double *) libxc_malloc_flags(n_funcs*sizeof(double), flags);
   p->func_aux   = (xc_func_type **) libxc_malloc_flags(n_funcs*sizeof(xc_func_type *), flags);
-  flags = p->info->flags & XC_FLAGS_ON_DEVICE;
 
   for(ii=0; ii<n_funcs; ii++){
     p->mix_coef[ii] = mix_coef[ii];
