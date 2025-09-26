@@ -149,7 +149,8 @@ module xc_f03_lib_m
     XC_FLAGS_NEEDS_LAPLACIAN =  32768,   &
     XC_FLAGS_NEEDS_TAU       =  65536,   &
     XC_FLAGS_ENFORCE_FHC     = 131072,   &
-    XC_FLAGS_ON_DEVICE       = 262144
+    XC_FLAGS_ON_DEVICE       = 262144,   &
+    XC_FLAGS_ON_HOST         = 524288
 
   integer(c_int), parameter, public :: &
     XC_MAX_REFERENCES       =     5

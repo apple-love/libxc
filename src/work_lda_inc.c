@@ -72,7 +72,7 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
   /*feenableexcept(FE_DIVBYZERO | FE_INVALID);*/
 #endif
 
-  if ((p->info->flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE){
+  if ((p->info->flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
     //make a copy of 'p' and 'out' since they might be in host-only memory
     XC(func_type) *pcuda = (XC(func_type) *) libxc_malloc_flags(sizeof(XC(func_type)), p->info->flags);
@@ -93,10 +93,13 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
     fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
-  }else{
+  } else if ((p->info->flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_HOST) {
     for (size_t ip = 0; ip < np; ip++) {
     WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, out);
     }
+  } else {
+    fprintf(stderr, "%s:%d: in %s: neither XC_FLAGS_ON_DEVICE nor XC_FLAGS_ON_HOST is set\n", __FILE__, __LINE__, __func__);
+    exit(EXIT_FAILURE);
   }
 
   /* check for NaNs */

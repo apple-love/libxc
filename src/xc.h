@@ -77,6 +77,7 @@ const char *xc_version_string(void);
 #define XC_FLAGS_ENFORCE_FHC      (1 << 17) /* 131072 */
 /* run on GPU? */
 #define XC_FLAGS_ON_DEVICE        (1 << 18) /* 262144 */
+#define XC_FLAGS_ON_HOST          (1 << 19) /* 524288 */
 
 /* This is the case for most functionals in libxc */
 #define XC_FLAGS_HAVE_ALL         (XC_FLAGS_HAVE_EXC | XC_FLAGS_HAVE_VXC | \

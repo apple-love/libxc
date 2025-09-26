@@ -245,7 +245,7 @@ xc_func_type *xc_func_alloc(void)
 #ifdef HAVE_CUDA
   int flags = XC_FLAGS_ON_DEVICE;
 #else
-  int flags = 0;
+  int flags = XC_FLAGS_ON_HOST;
 #endif 
   return xc_func_alloc_flags(flags);
 }
@@ -291,7 +291,7 @@ int xc_func_init(xc_func_type *func, int functional, int nspin)
 #ifdef HAVE_CUDA
   int flags = XC_FLAGS_ON_DEVICE;
 #else
-  int flags = 0;
+  int flags = XC_FLAGS_ON_HOST;
 #endif 
   return xc_func_init_flags(func, functional, nspin, flags);
 }

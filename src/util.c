@@ -314,7 +314,7 @@ static void check_cuda_device_ptr(const void *ptr, const char *file, int line, c
 
 /* choose memory managemend on gpu or cpu at runtime */
 void libxc_free_flags(void *ptr, int flags){
-  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+  if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
     check_cuda_device_ptr(ptr);
     cudaFree(ptr);
@@ -322,23 +322,29 @@ void libxc_free_flags(void *ptr, int flags){
     fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
-  } else {
+  } else if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_HOST) {
     free(ptr);
+  } else {
+    fprintf(stderr, "%s:%d: in %s: neither XC_FLAGS_ON_DEVICE nor XC_FLAGS_ON_HOST is set\n", __FILE__, __LINE__, __func__);
+    exit(EXIT_FAILURE);
   }
 }
 
 
 void* libxc_malloc_flags(size_t size, int flags){
   void* mem = NULL;
-  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+  if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
     check_cuda_error(cudaMallocManaged(&mem, size));
 #else
     fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
-  } else {
+  } else if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_HOST) {
     mem = malloc(size);
+  } else {
+    fprintf(stderr, "%s:%d: in %s: neither XC_FLAGS_ON_DEVICE nor XC_FLAGS_ON_HOST is set\n", __FILE__, __LINE__, __func__);
+    exit(EXIT_FAILURE);
   }
   return mem;
 }
@@ -346,7 +352,7 @@ void* libxc_malloc_flags(size_t size, int flags){
 
 void* libxc_calloc_flags(size_t size1, size_t size2, int flags) {
   void* mem = NULL;
-  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+  if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
     check_cuda_error(cudaMallocManaged(&mem, size1*size2));
     check_cuda_error(cudaMemset(mem, 0, size1*size2));
@@ -354,14 +360,17 @@ void* libxc_calloc_flags(size_t size1, size_t size2, int flags) {
     fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
-  } else {
+  } else if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_HOST) {
     mem = calloc(size1, size2);
+  } else {
+    fprintf(stderr, "%s:%d: in %s: neither XC_FLAGS_ON_DEVICE nor XC_FLAGS_ON_HOST is set\n", __FILE__, __LINE__, __func__);
+    exit(EXIT_FAILURE);
   }
   return mem;
 }
 
 void libxc_memset_flags(void* mem, int value, size_t size, int flags){
-  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+  if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
     check_cuda_device_ptr(mem);
     check_cuda_error(cudaMemset(mem, value, size));
@@ -369,22 +378,28 @@ void libxc_memset_flags(void* mem, int value, size_t size, int flags){
     fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
-  } else {
+  } else if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_HOST) {
     memset(mem, value, size);
+  } else {
+    fprintf(stderr, "%s:%d: in %s: neither XC_FLAGS_ON_DEVICE nor XC_FLAGS_ON_HOST is set\n", __FILE__, __LINE__, __func__);
+    exit(EXIT_FAILURE);
   }
 }
 
 
 void libxc_memcpy_flags(void *__restrict dest, void const *__restrict src, const size_t size, int flags){
-  if ((flags & XC_FLAGS_ON_DEVICE) == XC_FLAGS_ON_DEVICE) {
+  if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_DEVICE) {
 #ifdef HAVE_CUDA
     check_cuda_error(cudaMemcpy(dest, src, size, cudaMemcpyDefault));
 #else
     fprintf(stderr, "%s:%d: in %s: libxc was compiled without GPU support\n", __FILE__, __LINE__, __func__);
     exit(EXIT_FAILURE);
 #endif
-  } else {
+  } else if ((flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST)) == XC_FLAGS_ON_HOST) {
     memcpy(dest, src, size);
+  } else {
+    fprintf(stderr, "%s:%d: in %s: neither XC_FLAGS_ON_DEVICE nor XC_FLAGS_ON_HOST is set\n", __FILE__, __LINE__, __func__);
+    exit(EXIT_FAILURE);
   }
 }
 

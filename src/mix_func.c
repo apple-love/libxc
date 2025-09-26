@@ -20,7 +20,7 @@ xc_mix_init(xc_func_type *p, int n_funcs, const int *funcs_id, const double *mix
 
   assert(p != NULL);
   assert(p->func_aux == NULL && p->mix_coef == NULL);
-  flags = p->info->flags & XC_FLAGS_ON_DEVICE;
+  flags = p->info->flags & (XC_FLAGS_ON_DEVICE | XC_FLAGS_ON_HOST);
 
   /* allocate structures needed for mixed functional */
   p->n_func_aux = n_funcs;

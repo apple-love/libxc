@@ -182,7 +182,7 @@ void free_memory(values_t *val)
 #ifdef HAVE_CUDA
   free_memory_flags(val, XC_FLAGS_ON_DEVICE);
 #else 
-  free_memory_flags(val, 0);
+  free_memory_flags(val, XC_FLAGS_ON_HOST);
 #endif
 }
 
@@ -202,7 +202,7 @@ void drop_laplacian(values_t *val)
 #ifdef HAVE_CUDA
   drop_laplacian_flags(val, XC_FLAGS_ON_DEVICE);
 #else
-  drop_laplacian_flags(val, 0);
+  drop_laplacian_flags(val, XC_FLAGS_ON_HOST);
 #endif
 }
 
@@ -221,7 +221,7 @@ void drop_tau(values_t *val)
 #ifdef HAVE_CUDA
   drop_tau_flags(val, XC_FLAGS_ON_DEVICE);
 #else
-  drop_tau_flags(val, 0);
+  drop_tau_flags(val, XC_FLAGS_ON_HOST);
 #endif
 }
 
@@ -358,7 +358,7 @@ int main(int argc, char *argv[])
 #ifdef HAVE_CUDA
   int flags = XC_FLAGS_ON_DEVICE;
 #else
-  int flags = 0;
+  int flags = XC_FLAGS_ON_HOST;
 #endif
   /* Functional family */
   int family;
