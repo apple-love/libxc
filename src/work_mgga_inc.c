@@ -135,62 +135,63 @@ WORK_MGGA(ORDER_TXT, SPIN_TXT)
     for (size_t ip = 0; ip < np; ip++) {
       WORK_MGGA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, sigma, lapl, tau, out);
     }
-    /* check for NaNs */
-#ifdef XC_DEBUG
-    for(size_t ip = 0; ip < np; ip++){
-      const xc_dimensions *dim = &(p->dim);
-      int ii, is_OK = 1;
-
-      if(out->zk != NULL)
-        is_OK = is_OK & isfinite(out->VAR(zk, ip, 0));
-
-      if(out->vrho != NULL){
-        for(ii=0; ii < dim->vrho; ii++)
-          is_OK = is_OK && isfinite(out->VAR(vrho, ip, ii));
-        for(ii=0; ii < dim->vsigma; ii++)
-          is_OK = is_OK && isfinite(out->VAR(vsigma, ip, ii));
-        if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
-          for(ii=0; ii < dim->vlapl; ii++)
-            is_OK = is_OK && isfinite(out->VAR(vlapl, ip, ii));
-        if(p->info->flags & XC_FLAGS_NEEDS_TAU)
-          for(ii=0; ii < dim->vtau; ii++)
-            is_OK = is_OK && isfinite(out->VAR(vtau, ip, ii));
-      }
-
-      if(!is_OK){
-        printf("Problem in the evaluation of the functional\n");
-        if(p->nspin == XC_UNPOLARIZED){
-          printf("./xc-get_data %d 1 ", p->info->number);
-          if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
-            printf("%le 0.0 %le 0.0 0.0 %le 0.0 %le 0.0\n",
-                   VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0), VAR(tau, ip, 0));
-          else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
-            printf("%le 0.0 %le 0.0 0.0 %le 0.0 0.0 0.0\n",
-                   VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0));
-          else
-            printf("%le 0.0 %le 0.0 0.0 0.0 0.0 %le 0.0\n",
-                   VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(tau, ip, 0));
-        }else{
-          printf("./xc-get_data %d 2 ", p->info->number);
-          if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
-            printf("%le %le %le %le %le %le %le %le %le\n",
-                   VAR(rho, ip, 0), VAR(rho, ip, 1),
-                   VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
-                   VAR(lapl, ip, 0), VAR(lapl, ip, 1),
-                   VAR(tau, ip, 0), VAR(tau, ip, 1));
-          else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
-            printf("%le %le %le %le %le %le %le 0.0 0.0\n",
-                   VAR(rho, ip, 0), VAR(rho, ip, 1),
-                   VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
-                   VAR(lapl, ip, 0), VAR(lapl, ip, 1));
-          else
-            printf("%le %le %le %le %le 0.0 0.0 %le %le\n",
-                   VAR(rho, ip, 0), VAR(rho, ip, 1),
-                   VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
-                   VAR(tau, ip, 0), VAR(tau, ip, 1));
-        }
-      }
-    }   /* for(ip) */
-#endif
   }
+
+  /* check for NaNs */
+#ifdef XC_DEBUG
+  for(size_t ip = 0; ip < np; ip++){
+    const xc_dimensions *dim = &(p->dim);
+    int ii, is_OK = 1;
+
+    if(out->zk != NULL)
+      is_OK = is_OK & isfinite(out->VAR(zk, ip, 0));
+
+    if(out->vrho != NULL){
+      for(ii=0; ii < dim->vrho; ii++)
+        is_OK = is_OK && isfinite(out->VAR(vrho, ip, ii));
+      for(ii=0; ii < dim->vsigma; ii++)
+        is_OK = is_OK && isfinite(out->VAR(vsigma, ip, ii));
+      if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
+        for(ii=0; ii < dim->vlapl; ii++)
+          is_OK = is_OK && isfinite(out->VAR(vlapl, ip, ii));
+      if(p->info->flags & XC_FLAGS_NEEDS_TAU)
+        for(ii=0; ii < dim->vtau; ii++)
+          is_OK = is_OK && isfinite(out->VAR(vtau, ip, ii));
+    }
+
+    if(!is_OK){
+      printf("Problem in the evaluation of the functional\n");
+      if(p->nspin == XC_UNPOLARIZED){
+        printf("./xc-get_data %d 1 ", p->info->number);
+        if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
+          printf("%le 0.0 %le 0.0 0.0 %le 0.0 %le 0.0\n",
+                 VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0), VAR(tau, ip, 0));
+        else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
+          printf("%le 0.0 %le 0.0 0.0 %le 0.0 0.0 0.0\n",
+                 VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(lapl, ip, 0));
+        else
+          printf("%le 0.0 %le 0.0 0.0 0.0 0.0 %le 0.0\n",
+                 VAR(rho, ip, 0), VAR(sigma, ip, 0), VAR(tau, ip, 0));
+      }else{
+        printf("./xc-get_data %d 2 ", p->info->number);
+        if(p->info->flags & (XC_FLAGS_NEEDS_LAPLACIAN | XC_FLAGS_NEEDS_TAU))
+          printf("%le %le %le %le %le %le %le %le %le\n",
+                 VAR(rho, ip, 0), VAR(rho, ip, 1),
+                 VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
+                 VAR(lapl, ip, 0), VAR(lapl, ip, 1),
+                 VAR(tau, ip, 0), VAR(tau, ip, 1));
+        else if(p->info->flags & XC_FLAGS_NEEDS_LAPLACIAN)
+          printf("%le %le %le %le %le %le %le 0.0 0.0\n",
+                 VAR(rho, ip, 0), VAR(rho, ip, 1),
+                 VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
+                 VAR(lapl, ip, 0), VAR(lapl, ip, 1));
+        else
+          printf("%le %le %le %le %le 0.0 0.0 %le %le\n",
+                 VAR(rho, ip, 0), VAR(rho, ip, 1),
+                 VAR(sigma, ip, 0), VAR(sigma, ip, 1), VAR(sigma, ip, 2),
+                 VAR(tau, ip, 0), VAR(tau, ip, 1));
+      }
+    }
+  }   /* for(ip) */
+#endif
 }

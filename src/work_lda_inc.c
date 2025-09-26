@@ -97,32 +97,32 @@ WORK_LDA(ORDER_TXT, SPIN_TXT)
     for (size_t ip = 0; ip < np; ip++) {
     WORK_LDA_KERNEL(ORDER_TXT, SPIN_TXT)(p, ip, rho, out);
     }
-
-      /* check for NaNs */
-#ifdef XC_DEBUG
-    for(size_t ip = 0; ip < np; ip++) {
-      const xc_dimensions *dim = &(p->dim);
-      int ii, is_OK = 1;
-
-      if(out->zk != NULL)
-        is_OK = is_OK & isfinite(out->VAR(zk, ip, 0));
-
-      if(out->vrho != NULL){
-        for(ii=0; ii < dim->vrho; ii++)
-          is_OK = is_OK && isfinite(out->VAR(vrho, ip, ii));
-      }
-
-      if(!is_OK){
-        printf("Problem in the evaluation of the functional\n");
-        if(p->nspin == XC_UNPOLARIZED){
-          printf("./xc-get_data %d 1 %le 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0\n",
-                 p->info->number, VAR(rho, ip, 0));
-        }else{
-          printf("./xc-get_data %d 2 %le %le 0.0 0.0 0.0 0.0 0.0 0.0 0.0\n",
-                 p->info->number, VAR(rho, ip, 0), VAR(rho, ip, 1));
-        }
-      }
-    }   /* for(ip) */
-#endif
   }
+
+  /* check for NaNs */
+#ifdef XC_DEBUG
+  for(size_t ip = 0; ip < np; ip++) {
+    const xc_dimensions *dim = &(p->dim);
+    int ii, is_OK = 1;
+
+    if(out->zk != NULL)
+      is_OK = is_OK & isfinite(out->VAR(zk, ip, 0));
+
+    if(out->vrho != NULL){
+      for(ii=0; ii < dim->vrho; ii++)
+        is_OK = is_OK && isfinite(out->VAR(vrho, ip, ii));
+    }
+
+    if(!is_OK){
+      printf("Problem in the evaluation of the functional\n");
+      if(p->nspin == XC_UNPOLARIZED){
+        printf("./xc-get_data %d 1 %le 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0\n",
+               p->info->number, VAR(rho, ip, 0));
+      }else{
+        printf("./xc-get_data %d 2 %le %le 0.0 0.0 0.0 0.0 0.0 0.0 0.0\n",
+               p->info->number, VAR(rho, ip, 0), VAR(rho, ip, 1));
+      }
+    }
+  }   /* for(ip) */
+#endif
 }
