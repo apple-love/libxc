@@ -13,7 +13,7 @@ $include "mgga_c_scan.mpl"
 
 mscan_f := (rs, z, xt, xs0, xs1, ts0, ts1) ->
   f_pbe(rs, z, xt, xs0, xs1) + scan_f_alpha(mscan_alpha(rs, z, xt, xs0, xs1, ts0, ts1))*(
-    + scan_e0(rs, z, X2S*2^(1/3)*xt)
+    + scan_e0(rs, z, XT2S*xt)
     - f_pbe(rs, z, xt, xs0, xs1)
   ):
 
